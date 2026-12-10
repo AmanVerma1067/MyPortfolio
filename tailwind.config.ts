@@ -6,10 +6,14 @@ const config: Config = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "*.{js,ts,jsx,tsx,mdx}",
+    "./data/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -44,16 +48,12 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        slate: {
-          900: "hsl(228, 15%, 20%)",
-          800: "hsl(228, 15%, 15%)",
-          400: "hsl(228, 8%, 65%)",
-          100: "hsl(228, 8%, 95%)",
-        },
-        blue: {
-          400: "hsl(211, 100%, 70%)",
-          500: "hsl(211, 100%, 70%)",
-          600: "hsl(211, 56%, 35%)",
+        brand: {
+          navy: "#032D60",
+          blue: "#0176D3",
+          azure: "#0B5CAB",
+          sky: "#00A1E0",
+          ice: "#EAF4FF",
         },
       },
       borderRadius: {
@@ -61,27 +61,20 @@ const config: Config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      fontSize: {
-        xs: "0.75rem",
-        sm: "0.813rem",
-        base: "0.938rem",
-        lg: "1rem",
-        xl: "1.25rem",
-        "2xl": "1.5rem",
-        "3xl": "2rem",
-        "4xl": "2rem",
-        "5xl": "2.5rem",
-        "6xl": "4rem",
-      },
       container: {
         center: true,
         padding: "1.5rem",
         screens: {
-          sm: "576px",
+          sm: "640px",
           md: "768px",
           lg: "1024px",
-          xl: "1152px",
+          xl: "1200px",
         },
+      },
+      boxShadow: {
+        "sf-sm": "0 4px 14px -2px rgba(3, 45, 96, 0.06), 0 2px 6px -1px rgba(1, 118, 211, 0.04)",
+        "sf-md": "0 14px 36px -8px rgba(3, 45, 96, 0.10), 0 4px 12px -2px rgba(1, 118, 211, 0.06)",
+        "sf-lg": "0 24px 60px -12px rgba(3, 45, 96, 0.16), 0 8px 24px -4px rgba(0, 161, 224, 0.10)",
       },
     },
   },

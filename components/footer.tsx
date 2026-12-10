@@ -1,9 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { useInView } from "framer-motion"
-import { useRef } from "react"
-import { Github, Linkedin, Youtube, Instagram, Twitter } from "lucide-react"
+import { Github, Linkedin, Youtube, Twitter, FileText } from "lucide-react"
 import { CodolioIcon, DevfolioIcon } from "./custom-icons"
 
 const footerSocialLinks = [
@@ -15,48 +12,95 @@ const footerSocialLinks = [
   { href: "https://x.com/Mr_aman__", icon: Twitter, label: "X (Twitter)" },
 ]
 
-export default function Footer() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
+const footerNav = [
+  { href: "#about", label: "About" },
+  { href: "#capabilities", label: "Capabilities" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#achievements", label: "Achievements" },
+  { href: "#contact", label: "Contact" },
+]
 
+export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white py-14 transition-colors duration-300 dark:border-white/10 dark:bg-slate-950" ref={ref}>
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-        transition={{ duration: 0.8 }}
-        className="container mx-auto px-6"
-      >
-        <div className="grid lg:grid-cols-3 gap-8 items-center text-center lg:text-left">
-          <div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-1">
-              Aman <span className="text-blue-600 dark:text-blue-400">Verma</span>
-            </h3>
-            <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400">
-              AI/ML Systems Engineer & Full Stack Developer
+    <footer className="border-t border-[#DCE7F7] bg-white py-12 dark:border-sky-400/15 dark:bg-[#050D1E]">
+      <div className="section-container">
+        <div className="grid gap-8 md:grid-cols-[1.2fr_1fr_1fr] md:items-start">
+          {/* Brand Summary */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0176D3] to-[#00A1E0] font-mono text-sm font-bold text-white">
+                AV
+              </span>
+              <div>
+                <h3 className="text-lg font-extrabold text-[#032D60] dark:text-white">Aman Verma</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Incoming SDE Intern @ Barco · Full-Stack &amp; Data Engineering
+                </p>
+              </div>
+            </div>
+            <p className="max-w-sm text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              JIIT Noida &apos;27 · Building reliable backend services, high-throughput data pipelines, and practical
+              AI-driven tools.
             </p>
           </div>
 
-          <div className="flex justify-center flex-wrap gap-3">
-            {footerSocialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-slate-600 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-blue-600 hover:text-white dark:border-white/10 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-white"
-              >
-                <social.icon size={18} />
-              </a>
-            ))}
+          {/* Quick Links */}
+          <div>
+            <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-widest text-[#0176D3] dark:text-sky-400">
+              Navigation
+            </p>
+            <ul className="grid grid-cols-2 gap-2 text-sm">
+              {footerNav.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="font-medium text-[#032D60]/80 transition-colors hover:text-[#0176D3] dark:text-slate-300 dark:hover:text-sky-300"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <p className="text-xs text-slate-500 dark:text-slate-400 lg:justify-self-end whitespace-nowrap">
-            © {new Date().getFullYear()} Aman Verma. All rights reserved.
-          </p>
+          {/* Profiles & Resume */}
+          <div className="space-y-4">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0176D3] dark:text-sky-400">
+              Connect
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              {footerSocialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DCE7F7] bg-[#F8FBFF] text-[#032D60] transition-all hover:-translate-y-0.5 hover:border-[#0176D3] hover:bg-[#0176D3] hover:text-white dark:border-sky-400/15 dark:bg-[#0D1B36] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:bg-sky-500 dark:hover:text-slate-950"
+                >
+                  <social.icon size={17} />
+                </a>
+              ))}
+            </div>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0176D3] hover:underline dark:text-sky-300"
+            >
+              <FileText size={14} />
+              <span>Open Resume (PDF)</span>
+            </a>
+          </div>
         </div>
-      </motion.div>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-[#EAF1FB] pt-6 text-xs text-slate-500 dark:border-sky-400/15 dark:text-slate-400 sm:flex-row">
+          <p>© {new Date().getFullYear()} Aman Verma. All rights reserved.</p>
+          <p className="font-mono text-[11px]">Built with Next.js · Tailwind CSS · Framer Motion</p>
+        </div>
+      </div>
     </footer>
   )
 }

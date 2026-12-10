@@ -8,11 +8,9 @@ export default function ScrollUp() {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY >= 350)
-    }
-
-    window.addEventListener("scroll", handleScroll)
+    const handleScroll = () => setIsVisible(window.scrollY >= 380)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -24,13 +22,15 @@ export default function ScrollUp() {
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          initial={{ opacity: 0, y: 20 }}
+          type="button"
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 20 }}
+          exit={{ opacity: 0, y: 16 }}
           onClick={scrollToTop}
-          className="fixed right-4 lg:right-12 bottom-12 bg-blue-500 hover:bg-blue-600 p-3 rounded-full text-white shadow-lg hover:-translate-y-1 hover:scale-110 transition-all duration-300 z-30"
+          aria-label="Scroll back to top"
+          className="fixed bottom-6 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#0176D3] text-white shadow-lg shadow-[#0176D3]/30 transition-all hover:-translate-y-1 hover:bg-[#0B5CAB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0176D3] lg:bottom-8 lg:right-8 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
         >
-          <ArrowUp size={20} />
+          <ArrowUp size={18} />
         </motion.button>
       )}
     </AnimatePresence>

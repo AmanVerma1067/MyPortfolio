@@ -1,93 +1,117 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { useInView } from "framer-motion"
-import { useRef } from "react"
-import { Briefcase, Calendar } from "lucide-react"
+import { Briefcase, Calendar, ShieldCheck, Layers, GitCommitHorizontal, Database, Sparkles } from "lucide-react"
+import { experiences, incomingExperience } from "@/data/portfolio"
 
-const experiences = [
-  {
-    role: "Backend Developer Intern",
-    company: "DigiFlute Media Lab",
-    type: "Remote",
-    duration: "May 2026 – Jul 2026",
-    tags: ["PHP", "MongoDB Atlas", "JWT & RBAC", "Multi-Tenant Architecture", "PHPUnit", "Postman", "Agile"],
-    highlights: [
-      "Engineered 20+ RESTful API endpoints in PHP with MongoDB Atlas for Packspec (a specification-management platform) via a modular middleware-based routing layer in a cross-functional Agile team of 8.",
-      "Implemented JWT authentication and role-based access control (RBAC) across 5 tenant/role tiers on a multi-tenant, company-scoped data model with invite-based onboarding, workspace provisioning, and plan-based quota enforcement to prevent cross-tenant data leakage.",
-      "Designed workflow-state transitions, revision versioning, and cascading soft-deletes so every spec change / record history stays auditable rather than overwritten; validated consistency with Postman and PHPUnit before merge.",
-    ],
-  },
+const architectureFlow = [
+  { icon: ShieldCheck, title: "JWT + 5-Tier RBAC", detail: "Tenant isolation & quota guards" },
+  { icon: Layers, title: "Middleware Router", detail: "20+ RESTful endpoints in PHP" },
+  { icon: GitCommitHorizontal, title: "Revision Versioning", detail: "Auditable state transitions & soft-deletes" },
+  { icon: Database, title: "MongoDB Atlas + PHPUnit", detail: "Verified with Postman & unit tests" },
 ]
 
 export default function Experience() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-
   return (
-    <section id="experience" className="section-shell surface-section-alt" ref={ref}>
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
-      <div className="absolute left-10 top-32 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+    <section id="experience" className="section-shell surface-sky-tint py-16 lg:py-22">
       <div className="section-container">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.45 }}
+          className="mb-10 text-center"
         >
-          <p className="section-kicker">
-            My Journey
-          </p>
-          <h2 className="section-title">Work Experience</h2>
+          <p className="section-kicker">Experience</p>
+          <h2 className="section-title">Where I&apos;ve Shipped</h2>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto relative">
-          {/* Vertical Line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500/20 via-blue-500/60 to-blue-500/20 transform md:-translate-x-1/2"></div>
+        <div className="space-y-6">
+          {/* Incoming Role Banner — Barco */}
+          <motion.article
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.4 }}
+            className="sf-card flex flex-col justify-between gap-4 border-[#0176D3]/25 bg-gradient-to-r from-white via-[#F4F9FF] to-[#EAF4FF] p-5 shadow-sf-sm dark:border-sky-400/25 dark:from-[#0D1B36] dark:via-[#0E2244] dark:to-[#112952] sm:flex-row sm:items-center sm:px-7 sm:py-5"
+          >
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                  <Sparkles size={11} />
+                  {incomingExperience.status}
+                </span>
+                <h3 className="text-lg font-extrabold text-[#032D60] dark:text-white sm:text-xl">
+                  {incomingExperience.role} @ {incomingExperience.company}
+                </h3>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
+                {incomingExperience.summary}
+              </p>
+            </div>
 
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-              transition={{ duration: 0.8, delay: 0.2 + index * 0.2 }}
-              className={`relative flex flex-col md:flex-row items-center mb-12 last:mb-0 ${
-                index % 2 === 0 ? "md:flex-row-reverse" : ""
-              }`}
+            <div className="flex flex-wrap gap-1.5 sm:justify-end">
+              {incomingExperience.focus.map((item) => (
+                <span key={item} className="badge-tech text-[11px]">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </motion.article>
+
+          {/* DigiFlute Internship Card */}
+          {experiences.map((exp) => (
+            <motion.article
+              key={`${exp.company}-${exp.role}`}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.45 }}
+              className="sf-card overflow-hidden p-6 shadow-sf-md sm:p-8"
             >
-              {/* Timeline Dot */}
-              <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-blue-500 border-4 border-white dark:border-slate-800 transform -translate-x-1.5 md:-translate-x-2 z-10 shadow-lg shadow-blue-500/50"></div>
-
-              {/* Content Card */}
-              <div className={`ml-12 md:ml-0 w-full md:w-1/2 ${index % 2 === 0 ? "md:pl-12" : "md:pr-12"}`}>
-                <div className="glass-card p-6 md:p-8 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/10">
-                  <div className="flex items-start justify-between flex-wrap gap-3 mb-4">
+              <div className="grid gap-7 lg:grid-cols-[1.2fr_0.8fr] lg:gap-9">
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h4 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                        <Briefcase className="w-5 h-5 text-blue-500" />
+                      <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0176D3] dark:text-sky-400">
+                        <Briefcase className="h-3.5 w-3.5" />
+                        {exp.company} · {exp.type}
+                      </p>
+                      <h3 className="mt-1 text-xl font-extrabold text-[#032D60] dark:text-white sm:text-2xl">
                         {exp.role}
-                      </h4>
-                      <h5 className="text-base font-semibold text-blue-600 dark:text-blue-400 mt-1">
-                        {exp.company} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({exp.type})</span>
-                      </h5>
+                      </h3>
                     </div>
-                    <div className="flex items-center text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3.5 py-1.5 rounded-full border border-slate-200/50 dark:border-white/5">
-                      <Calendar className="w-3.5 h-3.5 mr-1.5 text-blue-500" />
+
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE7F7] bg-[#F4F8FF] px-3.5 py-1 font-mono text-xs font-semibold text-[#032D60] dark:border-sky-400/20 dark:bg-[#09152B] dark:text-sky-200">
+                      <Calendar className="h-3.5 w-3.5 text-[#0176D3] dark:text-sky-400" />
                       {exp.duration}
-                    </div>
+                    </span>
                   </div>
-                  
-                  <ul className="space-y-3 mt-5">
+
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {exp.metrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="rounded-2xl border border-[#DCE7F7] bg-[#F8FBFF] p-3 dark:border-sky-400/15 dark:bg-[#09152B]"
+                      >
+                        <p className="text-base font-extrabold text-[#0176D3] dark:text-sky-400 sm:text-lg">
+                          {metric.value}
+                        </p>
+                        <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300">{metric.label}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <ul className="space-y-2.5">
                     {exp.highlights.map((highlight, idx) => (
-                      <li key={idx} className="flex items-start">
-                        <span className="w-1.5 h-1.5 rounded-full bg-blue-500 dark:bg-blue-400 mt-2 mr-3 flex-shrink-0"></span>
-                        <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">{highlight}</p>
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0176D3] dark:bg-sky-400" />
+                        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{highlight}</p>
                       </li>
                     ))}
                   </ul>
 
-                  {/* Tech tags */}
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/60 flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1.5 border-t border-[#EAF1FB] pt-4 dark:border-sky-400/15">
                     {exp.tags.map((tag) => (
                       <span key={tag} className="badge-tech text-[11px]">
                         {tag}
@@ -95,8 +119,38 @@ export default function Experience() {
                     ))}
                   </div>
                 </div>
+
+                {/* Right: Compact Architecture Flow */}
+                <div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#032D60] via-[#063E80] to-[#0176D3] p-5 text-white shadow-inner">
+                  <div className="mb-3">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-200">
+                      Packspec Architecture
+                    </p>
+                    <h4 className="mt-0.5 text-base font-bold text-white">Multi-Tenant Request Pipeline</h4>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {architectureFlow.map((step, idx) => (
+                      <div
+                        key={step.title}
+                        className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 backdrop-blur-sm"
+                      >
+                        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-white/15 text-cyan-200">
+                          <step.icon size={14} />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-mono text-[10px] font-bold text-sky-200">0{idx + 1}</span>
+                            <h5 className="text-xs font-bold text-white">{step.title}</h5>
+                          </div>
+                          <p className="truncate text-[11px] text-sky-100/85">{step.detail}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
