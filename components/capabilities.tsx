@@ -140,7 +140,7 @@ export default function Capabilities() {
     activeFilter === "all" ? capabilityCards : capabilityCards.filter((card) => card.id === activeFilter)
 
   return (
-    <section id="capabilities" className="section-shell surface-clean py-16 lg:py-22">
+    <section id="capabilities" className="section-shell surface-clean py-16 lg:py-24">
       <div className="section-container">
         <div className="mb-10 flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
           <div>

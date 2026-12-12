@@ -177,7 +177,7 @@ export default function About() {
                 <div className="rounded-2xl border border-[#DCE7F7] bg-[#F8FBFF] p-4 dark:border-sky-400/15 dark:bg-[#09152B]">
                   <div className="mb-2.5 flex items-center gap-3">
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#0176D3] dark:bg-sky-400/15 dark:text-sky-300">
-                      <GraduationCap className="h-4.5 w-4.5" />
+                      <GraduationCap className="h-5 w-5" />
                     </span>
                     <div>
                       <h3 className="text-sm font-bold text-[#032D60] dark:text-white">

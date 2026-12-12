@@ -61,7 +61,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section-shell surface-vibrant-light border-t border-[#DCE7F7] py-16 lg:py-22 dark:border-sky-400/15">
+    <section id="contact" className="section-shell surface-vibrant-light border-t border-[#DCE7F7] py-16 lg:py-24 dark:border-sky-400/15">
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 18 }}

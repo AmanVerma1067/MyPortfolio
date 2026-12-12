@@ -87,7 +87,7 @@ export default function Hero() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#0176D3] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0176D3]/25 transition-all duration-300 hover:-translate-y-1 hover:bg-[#0B5CAB] active:translate-y-0 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0176D3] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0176D3]/25 transition-all duration-300 hover:-translate-y-1 hover:bg-[#0B5CAB] active:translate-y-0 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
               >
                 <FileText size={17} />
                 <span>View Resume</span>
@@ -95,7 +95,7 @@ export default function Hero() {
               <a
                 href="/resume.pdf"
                 download="Aman_Verma_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-2xl border border-[#DCE7F7] bg-white/85 px-5 py-3 text-sm font-semibold text-[#032D60] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#0176D3]/40 hover:text-[#0176D3] active:translate-y-0 dark:border-white/10 dark:bg-[#0D1B36]/80 dark:text-white dark:hover:text-sky-300"
+                className="inline-flex items-center gap-2 rounded-full border border-[#DCE7F7] bg-white/85 px-5 py-3 text-sm font-semibold text-[#032D60] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#0176D3]/40 hover:text-[#0176D3] active:translate-y-0 dark:border-white/10 dark:bg-[#0D1B36]/80 dark:text-white dark:hover:text-sky-300"
               >
                 <Download size={17} />
                 <span>Download Resume</span>
@@ -103,7 +103,7 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={handleContactClick}
-                className="inline-flex items-center gap-2 rounded-2xl border border-[#0176D3]/50 bg-[#EAF4FF]/70 px-5 py-3 text-sm font-semibold text-[#0176D3] transition-all duration-300 hover:-translate-y-1 hover:bg-[#0176D3] hover:text-white active:translate-y-0 dark:border-sky-400/40 dark:bg-sky-950/30 dark:text-sky-300 dark:hover:bg-sky-500 dark:hover:text-slate-950"
+                className="inline-flex items-center gap-2 rounded-full border border-[#0176D3]/50 bg-[#EAF4FF]/70 px-5 py-3 text-sm font-semibold text-[#0176D3] transition-all duration-300 hover:-translate-y-1 hover:bg-[#0176D3] hover:text-white active:translate-y-0 dark:border-sky-400/40 dark:bg-sky-950/30 dark:text-sky-300 dark:hover:bg-sky-500 dark:hover:text-slate-950"
               >
                 <Mail size={17} />
                 <span>Contact Me</span>

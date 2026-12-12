@@ -155,6 +155,16 @@ export default function Navbar() {
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full bg-[#0176D3] px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-[#0176D3]/25 transition-colors hover:bg-[#0B5CAB] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+          >
+            <FileText size={13} />
+            <span>Resume</span>
+          </a>
+
           <button
             type="button"
             onClick={toggleTheme}

@@ -13,7 +13,7 @@ const architectureFlow = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="section-shell surface-sky-tint py-16 lg:py-22">
+    <section id="experience" className="section-shell surface-sky-tint py-16 lg:py-24">
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 18 }}

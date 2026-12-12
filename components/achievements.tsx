@@ -26,7 +26,7 @@ export default function Achievements() {
   const secondary = achievementsList.filter((item) => !item.featured)
 
   return (
-    <section id="achievements" className="section-shell surface-clean py-16 lg:py-22">
+    <section id="achievements" className="section-shell surface-clean py-16 lg:py-24">
       <div className="section-container">
         {/* Header */}
         <motion.div
