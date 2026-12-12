@@ -112,7 +112,7 @@ export const projects: ProjectItem[] = [
     githubUrl: "https://github.com/AmanVerma1067/SahYatri",
     previewUrl: "https://www.youtube.com/watch?v=ESh_J48Pc3w&feature=youtu.be",
     devfolioUrl: "https://devfolio.co/projects/sahyatri-3ca7",
-    cardGradient: "from-[#032D60] via-[#0153A3] to-[#0176D3]",
+    cardGradient: "from-[#03234B] via-[#0B468C] to-[#0176D3]",
   },
   {
     id: "recrutai",
@@ -133,7 +133,7 @@ export const projects: ProjectItem[] = [
     tags: ["Gemini API", "Next.js", "TypeScript", "FastAPI", "Docker"],
     githubUrl: "https://github.com/Minor-2-0/Recruitai",
     liveUrl: "https://recrut-ai-web29.vercel.app/",
-    cardGradient: "from-[#0B3B8C] via-[#0176D3] to-[#00A1E0]",
+    cardGradient: "from-[#13296B] via-[#2746B5] to-[#3B82F6]",
   },
   {
     id: "nutri-vision",
@@ -154,7 +154,7 @@ export const projects: ProjectItem[] = [
     tags: ["PyTorch", "spaCy", "FastAPI", "ResNet-50", "Next.js"],
     githubUrl: "https://github.com/AmanVerma1067/nva",
     liveUrl: "https://nva-jet.vercel.app/",
-    cardGradient: "from-[#1E1B4B] via-[#3730A3] to-[#0176D3]",
+    cardGradient: "from-[#023E8A] via-[#0077B6] to-[#00A1E0]",
   },
   {
     id: "chessify",
@@ -176,7 +176,7 @@ export const projects: ProjectItem[] = [
     githubUrl: "https://github.com/AmanVerma1067/Chessify-WebApp",
     liveUrl: "https://chessify-web-app.vercel.app/",
     previewUrl: "https://www.youtube.com/watch?v=kzqac5qWbYQ",
-    cardGradient: "from-[#064E3B] via-[#047857] to-[#0284C7]",
+    cardGradient: "from-[#054033] via-[#0A7557] to-[#10B981]",
   },
   {
     id: "studysync",
@@ -198,7 +198,7 @@ export const projects: ProjectItem[] = [
     githubUrl: "https://github.com/AmanVerma1067/StudySync",
     liveUrl: "https://study-sync-orpin.vercel.app/",
     apkUrl: "https://github.com/AmanVerma1067/StudySync/releases/tag/v3.0.0",
-    cardGradient: "from-[#0F3D5E] via-[#0284C7] to-[#00A1E0]",
+    cardGradient: "from-[#2E1A6B] via-[#4C35B8] to-[#6366F1]",
   },
   {
     id: "vaultdrop",

@@ -1,12 +1,13 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { Fragment, useState, useRef, useEffect } from "react"
 import {
   motion,
   AnimatePresence,
   useScroll,
   useSpring,
   useTransform,
+  useMotionValue,
   useMotionValueEvent,
   type MotionValue,
 } from "framer-motion"
@@ -41,52 +42,49 @@ const railIcons: Record<string, typeof Bus> = {
   studysync: CalendarCheck,
 }
 
-const widthPercents = ["88%", "91%", "94%", "97%", "100%"]
-
 interface SlideCardProps {
   project: ProjectItem
   idx: number
   total: number
   smoothProgress: MotionValue<number>
+  onSelectSlide: (idx: number) => void
   onOpenModal: (p: ProjectItem) => void
 }
 
-function SlideCard({ project, idx, total, smoothProgress, onOpenModal }: SlideCardProps) {
+function SlideCard({ project, idx, total, smoothProgress, onSelectSlide, onOpenModal }: SlideCardProps) {
   const Icon = railIcons[project.id] || Layers
   const steps = total - 1
   const stepSize = 1 / steps
   const enterStart = Math.max(0, (idx - 1) * stepSize)
   const enterEnd = idx * stepSize
-  const nextEnd = Math.min(1, (idx + 1) * stepSize)
 
-  // Card 0 starts resting in view; subsequent cards glide smoothly up from below
+  // Viewport-relative slide entrance across all desktop heights
   const y = useTransform(
     smoothProgress,
     idx === 0 ? [0, 1] : [0, enterStart, enterEnd, 1],
-    idx === 0 ? [0, 0] : [560, 560, 0, 0]
+    idx === 0 ? ["0%", "0%"] : ["108%", "108%", "0%", "0%"]
   )
 
   const opacity = useTransform(
     smoothProgress,
-    idx === 0 ? [0, 1] : [0, enterStart, enterStart + stepSize * 0.25, 1],
-    idx === 0 ? [1, 1] : [0, 0, 1, 1]
+    idx === 0 ? [0, 1] : [0, enterStart, enterStart + stepSize * 0.15, 1],
+    idx === 0 ? [1, 1] : [0, 0.85, 1, 1]
   )
 
-  const scale = useTransform(
-    smoothProgress,
-    idx === 0
-      ? [0, stepSize, 1]
-      : idx === total - 1
-        ? [0, enterStart, enterEnd, 1]
-        : [0, enterStart, enterEnd, nextEnd, 1],
-    idx === 0
-      ? [1, 0.96, 0.94]
-      : idx === total - 1
-        ? [0.95, 0.95, 1, 1]
-        : [0.95, 0.95, 1, 0.965, 0.95]
+  // Pure scroll-driven tapering (-0.035 per card stacked on top)
+  const checkpoints = Array.from({ length: total }, (_, k) => k * stepSize)
+  const scaleOutputs = checkpoints.map((_, k) =>
+    k <= idx ? 1 : Number((1 - (k - idx) * 0.035).toFixed(4))
   )
+  const scale = useTransform(smoothProgress, checkpoints, scaleOutputs)
 
-  const topOffset = idx * 34
+  // Subtle dark depth veil over buried bodies while keeping top 40px strip crisp
+  const veilOutputs = checkpoints.map((_, k) =>
+    k <= idx ? 0 : Math.min(0.14, Number(((k - idx) * 0.038).toFixed(4)))
+  )
+  const veilOpacity = useTransform(smoothProgress, checkpoints, veilOutputs)
+
+  const topOffset = idx * 40
 
   return (
     <motion.article
@@ -94,31 +92,41 @@ function SlideCard({ project, idx, total, smoothProgress, onOpenModal }: SlideCa
         y,
         opacity,
         scale,
+        transformOrigin: "top center",
         top: `${topOffset}px`,
-        width: widthPercents[idx] || "100%",
-        height: `calc(100% - ${(total - 1) * 34}px)`,
+        height: `calc(100% - ${(total - 1) * 40}px)`,
         zIndex: idx + 1,
       }}
-      className={`absolute inset-x-0 mx-auto flex flex-col justify-between overflow-hidden rounded-3xl border border-white/25 bg-gradient-to-br ${
-        project.cardGradient || "from-[#032D60] to-[#0176D3]"
+      className={`absolute inset-x-0 flex w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/25 bg-gradient-to-br ${
+        project.cardGradient || "from-[#03234B] to-[#0176D3]"
       } text-white shadow-[0_24px_60px_-14px_rgba(3,45,96,0.55)]`}
     >
-      {/* Uniform Top Peek Strip (34px step so all stacked titles stay cleanly visible) */}
-      <div className="flex h-9 shrink-0 items-center justify-between gap-4 border-b border-white/15 px-6">
+      {/* Seamless Clickable Peek Strip (No hard border-b divider) */}
+      <button
+        type="button"
+        onClick={() => onSelectSlide(idx)}
+        className="relative z-20 flex h-10 w-full shrink-0 cursor-pointer items-center justify-between gap-4 px-6 text-left transition-opacity hover:opacity-90"
+      >
         <p className="truncate text-xs font-medium text-sky-100/95">{project.peekTagline}</p>
         <div className="flex shrink-0 items-center gap-2">
           <span className="text-xs font-bold tracking-tight text-white">
             {project.shortTitle || project.title}
           </span>
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/20">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25">
             <Icon size={13} strokeWidth={2.2} />
           </span>
         </div>
-      </div>
+      </button>
+
+      {/* Depth veil over buried card body */}
+      <motion.div
+        aria-hidden="true"
+        style={{ opacity: veilOpacity }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-10 z-10 bg-slate-950"
+      />
 
       {/* Uniform Two-Column Slide Content */}
-      <div className="grid flex-1 grid-cols-1 items-center gap-6 px-6 py-5 lg:grid-cols-2 lg:gap-8 lg:px-9 lg:py-6">
-        {/* Left Uniform Column */}
+      <div className="relative z-0 grid flex-1 grid-cols-1 items-center gap-6 px-6 pb-6 pt-2 lg:grid-cols-2 lg:gap-8 lg:px-9 lg:pb-7">
         <div className="flex flex-col justify-center space-y-3.5">
           <div>
             {project.badge ? (
@@ -212,6 +220,192 @@ function SlideCard({ project, idx, total, smoothProgress, onOpenModal }: SlideCa
   )
 }
 
+interface MobileStackedCardProps {
+  project: ProjectItem
+  idx: number
+  total: number
+  sentinelRefs: React.MutableRefObject<(HTMLDivElement | null)[]>
+  onScrollToCard: (idx: number) => void
+  onOpenModal: (p: ProjectItem) => void
+}
+
+function MobileStackedCard({
+  project,
+  idx,
+  total,
+  sentinelRefs,
+  onScrollToCard,
+  onOpenModal,
+}: MobileStackedCardProps) {
+  const Icon = railIcons[project.id] || Layers
+  const rawScale = useMotionValue(1)
+  const rawVeil = useMotionValue(0)
+  const scale = useSpring(rawScale, { stiffness: 260, damping: 32, mass: 0.3 })
+  const veilOpacity = useSpring(rawVeil, { stiffness: 260, damping: 32, mass: 0.3 })
+
+  useEffect(() => {
+    if (idx === total - 1) return
+
+    let ticking = false
+    const updateDepth = () => {
+      ticking = false
+      let buriedDepth = 0
+      const coverDistance = 240
+
+      for (let j = idx + 1; j < total; j++) {
+        const nextSentinel = sentinelRefs.current[j]
+        if (!nextSentinel) continue
+        const nextStickyTop = 76 + j * 38
+        const nextTop = nextSentinel.getBoundingClientRect().top
+        const cover = Math.min(1, Math.max(0, (nextStickyTop + coverDistance - nextTop) / coverDistance))
+        buriedDepth += cover
+      }
+
+      rawScale.set(Math.max(0.84, 1 - buriedDepth * 0.04))
+      rawVeil.set(Math.min(0.16, buriedDepth * 0.045))
+    }
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(updateDepth)
+      }
+    }
+
+    updateDepth()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [idx, total, sentinelRefs, rawScale, rawVeil])
+
+  return (
+    <motion.article
+      style={{
+        top: `calc(4.75rem + ${idx * 38}px)`,
+        zIndex: idx + 1,
+        scale,
+        transformOrigin: "top center",
+      }}
+      className={`sticky mb-12 last:mb-0 overflow-hidden rounded-[1.75rem] border border-white/25 bg-gradient-to-br ${
+        project.cardGradient || "from-[#03234B] to-[#0176D3]"
+      } text-white shadow-[0_20px_45px_-12px_rgba(3,45,96,0.45)]`}
+    >
+      {/* Top Peek Strip (No hard border-b divider, click-to-unstack) */}
+      <button
+        type="button"
+        onClick={() => onScrollToCard(idx)}
+        className="relative z-20 flex h-10 w-full cursor-pointer items-center justify-between gap-3 px-5 text-left"
+      >
+        <span className="truncate text-[11px] font-medium text-sky-100/95">
+          {project.peekTagline || project.category.join(" · ")}
+        </span>
+        <span className="flex shrink-0 items-center gap-2">
+          <span className="text-xs font-bold tracking-tight text-white">
+            {project.shortTitle || project.title}
+          </span>
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25">
+            <Icon size={12} strokeWidth={2.2} />
+          </span>
+        </span>
+      </button>
+
+      {/* Dark depth veil over covered body only */}
+      <motion.div
+        aria-hidden="true"
+        style={{ opacity: veilOpacity }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-10 z-10 bg-slate-950"
+      />
+
+      {/* Mobile Card Body */}
+      <div className="relative z-0 space-y-3.5 px-5 pb-5 pt-1">
+        <button
+          type="button"
+          onClick={() => onOpenModal(project)}
+          aria-label={`Inspect ${project.title}`}
+          className="relative block aspect-[16/9] max-h-40 w-full overflow-hidden rounded-2xl border border-white/20 bg-slate-900 text-left"
+        >
+          <Image
+            src={project.image || "/placeholder.svg"}
+            alt={project.title}
+            fill
+            sizes="(max-width: 1024px) 100vw, 480px"
+            className="object-cover object-top"
+          />
+        </button>
+
+        <div className="space-y-2">
+          <h3 className="text-xl font-extrabold leading-snug text-white">{project.title}</h3>
+          <p className="line-clamp-3 text-xs leading-relaxed text-sky-50/90 sm:text-sm">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {project.tags.slice(0, 4).map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* Full-width high-contrast white CTA + compact Live/Code pills */}
+        <div className="space-y-2 pt-1">
+          <button
+            type="button"
+            onClick={() => onOpenModal(project)}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#032D60] shadow-md transition-colors hover:bg-sky-50"
+          >
+            {project.previewUrl ? (
+              <>
+                <Play size={13} className="fill-current" />
+                <span>Watch {project.shortTitle || project.title} Demo</span>
+              </>
+            ) : (
+              <>
+                <span>Explore {project.shortTitle || project.title}</span>
+                <ArrowUpRight size={14} />
+              </>
+            )}
+          </button>
+
+          {(project.liveUrl || project.githubUrl) && (
+            <div className="flex items-center justify-center gap-2">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white"
+                >
+                  <ExternalLink size={12} />
+                  <span>Live</span>
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white"
+                >
+                  <Github size={12} />
+                  <span>Code</span>
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
 export default function Projects() {
   const flagshipProjects = projects.filter((p) => p.featured)
   const archiveOnlyProjects = projects.filter((p) => !p.featured)
@@ -222,6 +416,7 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
 
   const stageRef = useRef<HTMLDivElement>(null)
+  const mobileSentinelRefs = useRef<(HTMLDivElement | null)[]>([])
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -245,10 +440,17 @@ export default function Projects() {
     setActiveIndex(clamped)
 
     if (!stageRef.current) return
-    const navOffset = 68
-    const stageTop = stageRef.current.getBoundingClientRect().top + window.scrollY - navOffset
-    const maxScroll = Math.max(1, stageRef.current.offsetHeight - window.innerHeight + navOffset)
+    const stageTop = stageRef.current.getBoundingClientRect().top + window.scrollY
+    const maxScroll = Math.max(1, stageRef.current.offsetHeight - window.innerHeight)
     const targetY = stageTop + (clamped / (flagshipProjects.length - 1)) * maxScroll
+    window.scrollTo({ top: targetY, behavior: "smooth" })
+  }
+
+  const scrollToMobileCard = (idx: number) => {
+    const sentinel = mobileSentinelRefs.current[idx]
+    if (!sentinel) return
+    const stickyTop = 76 + idx * 38
+    const targetY = sentinel.getBoundingClientRect().top + window.scrollY - stickyTop + 4
     window.scrollTo({ top: targetY, behavior: "smooth" })
   }
 
@@ -257,12 +459,10 @@ export default function Projects() {
     activeCategory === "All" ? true : project.category.includes(activeCategory)
   )
 
-  const activeMobileProject = flagshipProjects[activeIndex] || flagshipProjects[0]
-
   return (
     <section
       id="projects"
-      className="section-shell bg-gradient-to-b from-[#EAF4FF] via-[#F2F7FF] to-white pt-16 pb-20 dark:from-[#07152D] dark:via-[#08142B] dark:to-[#050D1E]"
+      className="section-shell bg-gradient-to-b from-[#D6ECFF] via-[#B8DFFF] to-[#EAF5FF] pt-16 pb-20 dark:from-[#07152D] dark:via-[#091A38] dark:to-[#050D1E]"
     >
       {/* ============================================================ */}
       {/* DESKTOP: PINNED STICKY PPT SLIDESHOW STAGE (lg+)             */}
@@ -281,14 +481,13 @@ export default function Projects() {
                   Projects &amp; Systems
                 </h2>
               </div>
-              <p className="max-w-sm text-right text-xs text-slate-600 dark:text-slate-300">
+              <p className="max-w-sm text-right text-xs text-[#032D60]/75 dark:text-slate-300">
                 Scroll or select a project to advance through the flagship deck.
               </p>
             </div>
 
             {/* 12-Col Grid: 3-Col Left Rail + 9-Col Stacked Deck */}
             <div className="grid grid-cols-12 items-center gap-8">
-              {/* Left Navigation Rail (Always 100% Visible) */}
               <aside aria-label="Flagship project slides" className="col-span-3 flex flex-col justify-center">
                 <nav className="flex flex-col items-start gap-2.5">
                   {flagshipProjects.map((project, idx) => {
@@ -303,7 +502,7 @@ export default function Projects() {
                         className={`relative flex items-center rounded-full text-left transition-all duration-300 ease-out ${
                           isActive
                             ? "origin-left scale-105 px-4 py-2.5 text-base font-extrabold text-[#032D60]"
-                            : "px-3.5 py-2 text-sm font-medium text-[#032D60]/75 hover:text-[#0176D3] dark:text-slate-300 dark:hover:text-sky-300"
+                            : "px-3.5 py-2 text-sm font-medium text-[#032D60]/80 hover:text-[#0176D3] dark:text-slate-300 dark:hover:text-sky-300"
                         }`}
                       >
                         {isActive && (
@@ -358,14 +557,14 @@ export default function Projects() {
                   >
                     <ChevronDown size={16} />
                   </button>
-                  <span className="ml-1 font-mono text-xs font-bold text-[#032D60]/75 dark:text-slate-300">
+                  <span className="ml-1 font-mono text-xs font-bold text-[#032D60]/80 dark:text-slate-300">
                     0{activeIndex + 1} / 0{flagshipProjects.length}
                   </span>
                 </div>
               </aside>
 
               {/* Right 9-Col Stacked PPT Deck */}
-              <div className="relative col-span-9" style={{ height: "min(570px, 74vh)" }}>
+              <div className="relative col-span-9" style={{ height: "min(590px, 76vh)" }}>
                 {flagshipProjects.map((project, idx) => (
                   <SlideCard
                     key={project.id}
@@ -373,6 +572,7 @@ export default function Projects() {
                     idx={idx}
                     total={flagshipProjects.length}
                     smoothProgress={smoothProgress}
+                    onSelectSlide={scrollToSlide}
                     onOpenModal={setSelectedProject}
                   />
                 ))}
@@ -383,115 +583,38 @@ export default function Projects() {
       </div>
 
       {/* ============================================================ */}
-      {/* MOBILE & TABLET: CLEAN TABBED SLIDESHOW (< lg)               */}
+      {/* MOBILE & TABLET: SCROLL-DRIVEN STICKY STACKING DECK (< lg)   */}
       {/* ============================================================ */}
       <div className="container mx-auto px-5 sm:px-6 lg:hidden">
         <div className="mb-8 text-center">
           <p className="section-kicker">Featured Work</p>
           <h2 className="section-title mb-2">Projects &amp; Systems</h2>
+          <p className="text-xs text-[#032D60]/75 dark:text-slate-300">
+            Scroll through the stack or tap any top bar to jump back.
+          </p>
         </div>
 
-        <div className="mb-5 flex gap-2 overflow-x-auto pb-2">
-          {flagshipProjects.map((project, idx) => {
-            const Icon = railIcons[project.id] || Layers
-            const active = activeIndex === idx
-            return (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all ${
-                  active
-                    ? "bg-white text-[#032D60] shadow-sf-md ring-1 ring-[#DCE7F7]"
-                    : "text-[#032D60]/75 dark:text-slate-300"
-                }`}
-              >
-                {active && (
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0176D3] to-[#00A1E0] text-white">
-                    <Icon size={11} />
-                  </span>
-                )}
-                <span>{project.shortTitle || project.title}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        <AnimatePresence mode="wait">
-          <motion.article
-            key={activeMobileProject.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-            className={`mb-14 overflow-hidden rounded-3xl border border-white/25 bg-gradient-to-br ${
-              activeMobileProject.cardGradient || "from-[#032D60] to-[#0176D3]"
-            } p-6 text-white shadow-xl`}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedProject(activeMobileProject)}
-              className="relative mb-5 block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/20 bg-slate-900"
-            >
-              <Image
-                src={activeMobileProject.image || "/placeholder.svg"}
-                alt={activeMobileProject.title}
-                fill
-                sizes="100vw"
-                className="object-cover object-top"
+        <div className="relative pb-16">
+          {flagshipProjects.map((project, idx) => (
+            <Fragment key={project.id}>
+              <div
+                ref={(el) => {
+                  mobileSentinelRefs.current[idx] = el
+                }}
+                aria-hidden="true"
+                className="h-0 w-0"
               />
-            </button>
-
-            <div className="space-y-3.5">
-              {activeMobileProject.badge ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-[11px] font-bold text-amber-200">
-                  <Trophy size={11} />
-                  {activeMobileProject.badge}
-                </span>
-              ) : (
-                <span className="inline-flex rounded-full bg-white/15 px-3 py-1 font-mono text-[11px] font-semibold text-sky-100">
-                  {activeMobileProject.category.join(" · ")}
-                </span>
-              )}
-
-              <h3 className="text-2xl font-extrabold text-white">{activeMobileProject.title}</h3>
-              <p className="text-sm leading-relaxed text-sky-50/90">{activeMobileProject.description}</p>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(activeMobileProject)}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#032D60]"
-                >
-                  <ArrowUpRight size={14} />
-                  <span>{activeMobileProject.previewUrl ? "Watch Demo" : "Explore Project"}</span>
-                </button>
-                {activeMobileProject.liveUrl && (
-                  <a
-                    href={activeMobileProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white"
-                  >
-                    <ExternalLink size={13} />
-                    <span>Live</span>
-                  </a>
-                )}
-                {activeMobileProject.githubUrl && (
-                  <a
-                    href={activeMobileProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white"
-                  >
-                    <Github size={13} />
-                    <span>Code</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </motion.article>
-        </AnimatePresence>
+              <MobileStackedCard
+                project={project}
+                idx={idx}
+                total={flagshipProjects.length}
+                sentinelRefs={mobileSentinelRefs}
+                onScrollToCard={scrollToMobileCard}
+                onOpenModal={setSelectedProject}
+              />
+            </Fragment>
+          ))}
+        </div>
       </div>
 
       {/* ============================================================ */}
