@@ -181,3 +181,27 @@ dialog.sf-modal::backdrop {
   background: rgba(3, 21, 48, 0.68);
   backdrop-filter: blur(8px);
 }
+
+/* Soft radial-elliptical feathering for the transparent hero portrait cutout */
+.hero-portrait-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 53% 61% at 50% 36%,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.82) 76%,
+    rgba(0, 0, 0, 0.35) 90%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 53% 61% at 50% 36%,
+    #000 0%,
+    #000 62%,
+    rgba(0, 0, 0, 0.82) 76%,
+    rgba(0, 0, 0, 0.35) 90%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}

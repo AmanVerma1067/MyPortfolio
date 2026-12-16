@@ -129,42 +129,45 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Right Animated Floating Image Section (Clean, No Text on Image) */}
+          {/* Right Animated Floating Portrait Section (Seamless Cutout Integration) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.75, delay: 0.15 }}
-            className="relative mt-12 justify-self-center lg:mt-0"
+            className="relative mt-8 flex items-center justify-center justify-self-center lg:mt-0"
           >
-            {/* Glowing backdrop elements */}
-            <div className="pointer-events-none absolute -inset-10 rounded-full bg-gradient-to-tr from-[#0176D3] via-[#00A1E0] to-indigo-500 opacity-25 blur-3xl dark:from-blue-500/15 dark:via-cyan-400/15 dark:to-purple-500/15 dark:opacity-40" />
-            <div className="pointer-events-none absolute -inset-4 rounded-[3.5rem] bg-gradient-to-tr from-[#0176D3]/20 to-[#00A1E0]/20 opacity-40 blur-2xl" />
+            {/* Ambient radial aura behind the portrait (tuned for light & dark contrast) */}
+            <div className="pointer-events-none absolute left-1/2 top-[44%] h-[88%] w-[112%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(1,118,211,0.22)_0%,rgba(0,161,224,0.14)_42%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(56,189,248,0.24)_0%,rgba(99,102,241,0.14)_45%,transparent_74%)]" />
+            {/* Soft upper-head rim halo for dark-hair edge separation in dark mode */}
+            <div className="pointer-events-none absolute left-1/2 top-[28%] h-[54%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/60 blur-2xl dark:bg-sky-400/15" />
 
-            {/* Rotating dashed ring */}
-            <div className="pointer-events-none absolute inset-0 -m-8 rounded-full border border-dashed border-[#0176D3]/35 animate-[spin_40s_linear_infinite] dark:border-cyan-400/25" />
-            {/* Pulsing solid ring */}
-            <div className="pointer-events-none absolute inset-0 -m-4 rounded-full border border-[#0176D3]/15 opacity-75 animate-[ping_4s_ease-in-out_infinite] dark:border-white/10" />
+            {/* Subtle centered orbital rings (outer wrappers isolate translate from keyframe transforms) */}
+            <div className="pointer-events-none absolute left-1/2 top-[46%] aspect-square w-[108%] -translate-x-1/2 -translate-y-1/2">
+              <div className="h-full w-full rounded-full border border-dashed border-[#0176D3]/30 animate-[spin_40s_linear_infinite] dark:border-cyan-400/20" />
+            </div>
+            <div className="pointer-events-none absolute left-1/2 top-[46%] aspect-square w-[94%] -translate-x-1/2 -translate-y-1/2">
+              <div className="h-full w-full rounded-full border border-[#0176D3]/15 opacity-70 animate-[ping_4s_ease-in-out_infinite] dark:border-sky-300/15" />
+            </div>
 
-            {/* Main Interactive Photo Card */}
+            {/* Floating Seamless Portrait */}
             <motion.div
-              whileHover={{ y: -8, rotate: 1, transition: { type: "spring", stiffness: 300, damping: 15 } }}
+              whileHover={{ y: -8, rotate: 0.8, transition: { type: "spring", stiffness: 300, damping: 16 } }}
               animate={{ y: [0, -12, 0] }}
               transition={{ y: { duration: 6, repeat: Infinity, ease: "easeInOut" } }}
-              className="relative z-10 aspect-[4/5] w-72 rounded-[3rem] border border-white/30 bg-white/45 p-3.5 shadow-2xl backdrop-blur-xl transition-shadow duration-500 hover:shadow-[#0176D3]/25 sm:w-80 lg:w-[23rem] dark:border-white/10 dark:bg-slate-900/45 dark:hover:shadow-cyan-500/15"
+              className="group relative z-10 aspect-[3/4] w-[17rem] drop-shadow-[0_22px_36px_rgba(3,45,96,0.18)] sm:w-80 lg:w-[23rem] xl:w-[24.5rem] dark:drop-shadow-[0_24px_42px_rgba(2,8,23,0.72)]"
             >
-              <div className="relative h-full w-full overflow-hidden rounded-[2.5rem] border border-white/20 bg-gradient-to-b from-[#0176D3]/10 via-[#00A1E0]/5 to-transparent shadow-inner">
+              <div className="hero-portrait-mask relative isolate h-full w-full overflow-hidden">
                 <Image
-                  src="/images/perfil_real.png"
+                  src="/images/profile.png"
                   alt="Aman Verma profile portrait"
                   fill
-                  sizes="(max-width: 768px) 280px, (max-width: 1024px) 320px, 368px"
+                  sizes="(max-width: 640px) 272px, (max-width: 1024px) 320px, 392px"
                   priority
-                  className="object-cover object-center transition-transform duration-700 hover:scale-105"
+                  fetchPriority="high"
+                  className="object-cover object-[50%_8%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
-
-                {/* Glossy gradient overlay */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0176D3]/5 via-transparent to-[#00A1E0]/5 mix-blend-overlay" />
+                {/* Subtle cool atmospheric glaze to harmonize lighting with hero palette */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0176D3]/10 via-transparent to-[#00A1E0]/10 mix-blend-soft-light dark:from-sky-400/12 dark:to-indigo-400/12" />
               </div>
             </motion.div>
           </motion.div>
