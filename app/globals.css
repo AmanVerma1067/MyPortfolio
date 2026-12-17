@@ -213,18 +213,6 @@ dialog.sf-modal::backdrop {
   .hero-portal-shape {
     animation: hero-squircle-morph 12s ease-in-out infinite;
   }
-
-  .tech-spin-cw {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
-    animation: tech-rotate-cw 36s linear infinite;
-  }
-
-  .tech-spin-ccw {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
-    animation: tech-rotate-ccw 28s linear infinite;
-  }
 }
 
 @keyframes hero-squircle-morph {
@@ -237,6 +225,145 @@ dialog.sf-modal::backdrop {
   }
   66% {
     border-radius: 38% 62% 55% 45% / 40% 48% 52% 60%;
+  }
+}
+
+/* Global interactive technical geometric backdrop */
+.tech-bg-root {
+  --mx: 0;
+  --my: 0;
+  --px: 50vw;
+  --py: 35vh;
+  --pointer-active: 0;
+}
+
+.tech-parallax {
+  transform: translate3d(
+      calc(var(--mx) * var(--dx, 24px)),
+      calc(var(--my) * var(--dy, 24px)),
+      0
+    )
+    rotate(calc(var(--mx) * var(--rot, 6deg)));
+  will-change: transform;
+}
+
+.tech-pointer-glow {
+  background: radial-gradient(
+    380px circle at var(--px) var(--py),
+    rgba(1, 118, 211, 0.095),
+    rgba(0, 161, 224, 0.04) 40%,
+    transparent 72%
+  );
+  opacity: var(--pointer-active);
+}
+
+.dark .tech-pointer-glow {
+  background: radial-gradient(
+    400px circle at var(--px) var(--py),
+    rgba(56, 189, 248, 0.12),
+    rgba(99, 102, 241, 0.05) 42%,
+    transparent 74%
+  );
+}
+
+.tech-pointer-reticle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 108px;
+  height: 108px;
+  transform: translate3d(calc(var(--px) - 54px), calc(var(--py) - 54px), 0);
+  opacity: calc(var(--pointer-active) * 0.7);
+  transition: opacity 0.35s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tech-float-slow {
+    animation: tech-float-y 14s ease-in-out infinite;
+  }
+
+  .tech-float-reverse {
+    animation: tech-float-y-rev 16s ease-in-out infinite;
+  }
+
+  .tech-drift-alt {
+    animation: tech-drift-diag 18s ease-in-out infinite;
+  }
+
+  .tech-spin-cw {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: tech-rotate-cw 36s linear infinite;
+  }
+
+  .tech-spin-ccw {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: tech-rotate-ccw 28s linear infinite;
+  }
+
+  .tech-circuit-pulse {
+    stroke-dasharray: 56 184;
+    animation: tech-circuit-flow 6.5s linear infinite;
+  }
+
+  .tech-node-pulse {
+    animation: tech-node-breathe 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes tech-circuit-flow {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+}
+
+@keyframes tech-node-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes tech-float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(6deg);
+  }
+}
+
+@keyframes tech-float-y-rev {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0) rotate(-7deg);
+  }
+}
+
+@keyframes tech-drift-diag {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) scale(1.05);
   }
 }
 
