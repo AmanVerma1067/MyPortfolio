@@ -23,7 +23,7 @@ const footerNav = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#DCE7F7] bg-white py-12 dark:border-sky-400/15 dark:bg-[#050D1E]">
+    <footer className="border-t border-[#DCE7F7] bg-white/85 py-12 backdrop-blur-sm dark:border-sky-400/15 dark:bg-[#050D1E]/85">
       <div className="section-container">
         <div className="grid gap-8 md:grid-cols-[1.2fr_1fr_1fr] md:items-start">
           {/* Brand Summary */}

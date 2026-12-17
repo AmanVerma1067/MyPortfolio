@@ -151,15 +151,15 @@
   }
 
   .surface-vibrant-light {
-    @apply bg-[radial-gradient(ellipse_at_top,#EAF4FF_0%,#FFFFFF_55%,#F7FAFF_100%)] dark:bg-[radial-gradient(ellipse_at_top,#0E2348_0%,#050D1E_60%,#071226_100%)];
+    @apply bg-[radial-gradient(ellipse_at_top,rgba(234,244,255,0.58)_0%,rgba(255,255,255,0.48)_55%,rgba(247,250,255,0.58)_100%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(14,35,72,0.62)_0%,rgba(5,13,30,0.52)_60%,rgba(7,18,38,0.62)_100%)];
   }
 
   .surface-clean {
-    @apply bg-white dark:bg-[#050D1E];
+    @apply bg-white/50 dark:bg-[#050D1E]/55;
   }
 
   .surface-sky-tint {
-    @apply bg-[#F4F8FF] dark:bg-[#08142B];
+    @apply bg-[#F4F8FF]/55 dark:bg-[#08142B]/55;
   }
 
   /* Form validation after interaction */

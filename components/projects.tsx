@@ -462,7 +462,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="section-shell bg-gradient-to-b from-[#D6ECFF] via-[#B8DFFF] to-[#EAF5FF] pt-16 pb-20 dark:from-[#07152D] dark:via-[#091A38] dark:to-[#050D1E]"
+      className="section-shell bg-gradient-to-b from-[#D6ECFF]/55 via-[#B8DFFF]/50 to-[#EAF5FF]/55 pt-16 pb-20 dark:from-[#07152D]/60 dark:via-[#091A38]/55 dark:to-[#050D1E]/60"
     >
       {/* ============================================================ */}
       {/* DESKTOP: PINNED STICKY PPT SLIDESHOW STAGE (lg+)             */}
