@@ -10,13 +10,15 @@ import Achievements from "@/components/achievements"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
 import ScrollUp from "@/components/scroll-up"
+import TechBackground from "@/components/tech-background"
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+    <div className="relative min-h-screen bg-background text-foreground transition-colors duration-300">
+      <TechBackground />
       <Navbar />
       {/* overflow-x-clip keeps CSS position:sticky working inside Projects */}
-      <main className="overflow-x-clip">
+      <main className="relative z-10 overflow-x-clip">
         <Hero />
         <About />
         <Experience />
@@ -25,7 +27,9 @@ export default function Home() {
         <Achievements />
         <Contact />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
       <ScrollUp />
     </div>
   )
