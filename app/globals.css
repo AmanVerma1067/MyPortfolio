@@ -182,26 +182,72 @@ dialog.sf-modal::backdrop {
   backdrop-filter: blur(8px);
 }
 
-/* Soft radial-elliptical feathering for the transparent hero portrait cutout */
+/* Soft bottom-edge integration for the 1:1 transparent portrait inside the squircle portal */
 .hero-portrait-mask {
-  -webkit-mask-image: radial-gradient(
-    ellipse 53% 61% at 50% 36%,
+  -webkit-mask-image: linear-gradient(
+    to bottom,
     #000 0%,
-    #000 62%,
-    rgba(0, 0, 0, 0.82) 76%,
-    rgba(0, 0, 0, 0.35) 90%,
+    #000 80%,
+    rgba(0, 0, 0, 0.78) 91%,
     transparent 100%
   );
-  mask-image: radial-gradient(
-    ellipse 53% 61% at 50% 36%,
+  mask-image: linear-gradient(
+    to bottom,
     #000 0%,
-    #000 62%,
-    rgba(0, 0, 0, 0.82) 76%,
-    rgba(0, 0, 0, 0.35) 90%,
+    #000 80%,
+    rgba(0, 0, 0, 0.78) 91%,
     transparent 100%
   );
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
+}
+
+/* Sculpted organic squircle portal framing for the hero portrait */
+.hero-portal-shape {
+  border-radius: 42% 58% 52% 48% / 38% 42% 58% 62%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-portal-shape {
+    animation: hero-squircle-morph 12s ease-in-out infinite;
+  }
+
+  .tech-spin-cw {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: tech-rotate-cw 36s linear infinite;
+  }
+
+  .tech-spin-ccw {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: tech-rotate-ccw 28s linear infinite;
+  }
+}
+
+@keyframes hero-squircle-morph {
+  0%,
+  100% {
+    border-radius: 42% 58% 52% 48% / 38% 42% 58% 62%;
+  }
+  33% {
+    border-radius: 48% 52% 46% 54% / 44% 36% 64% 56%;
+  }
+  66% {
+    border-radius: 38% 62% 55% 45% / 40% 48% 52% 60%;
+  }
+}
+
+@keyframes tech-rotate-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tech-rotate-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
 }
