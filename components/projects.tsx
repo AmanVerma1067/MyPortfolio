@@ -4,6 +4,8 @@ import { Fragment, useState, useRef, useEffect } from "react"
 import {
   motion,
   AnimatePresence,
+  useInView,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -229,6 +231,7 @@ interface MobileStackedCardProps {
   project: ProjectItem
   idx: number
   total: number
+  trackDepth: boolean
   sentinelRefs: React.MutableRefObject<(HTMLDivElement | null)[]>
   onScrollToCard: (idx: number) => void
   onOpenModal: (p: ProjectItem) => void
@@ -238,6 +241,7 @@ function MobileStackedCard({
   project,
   idx,
   total,
+  trackDepth,
   sentinelRefs,
   onScrollToCard,
   onOpenModal,
@@ -249,11 +253,11 @@ function MobileStackedCard({
   const veilOpacity = useSpring(rawVeil, { stiffness: 260, damping: 32, mass: 0.3 })
 
   useEffect(() => {
-    if (idx === total - 1) return
+    if (!trackDepth || idx === total - 1) return
 
-    let ticking = false
+    let frame: number | undefined
     const updateDepth = () => {
-      ticking = false
+      frame = undefined
       let buriedDepth = 0
       const coverDistance = 240
 
@@ -271,27 +275,25 @@ function MobileStackedCard({
     }
 
     const onScroll = () => {
-      if (!ticking) {
-        ticking = true
-        window.requestAnimationFrame(updateDepth)
-      }
+      if (frame === undefined) frame = window.requestAnimationFrame(updateDepth)
     }
 
     updateDepth()
     window.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("resize", onScroll, { passive: true })
     return () => {
+      if (frame !== undefined) window.cancelAnimationFrame(frame)
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
     }
-  }, [idx, total, sentinelRefs, rawScale, rawVeil])
+  }, [idx, total, trackDepth, sentinelRefs, rawScale, rawVeil])
 
   return (
     <motion.article
       style={{
         top: `calc(4.75rem + ${idx * 38}px)`,
         zIndex: idx + 1,
-        scale,
+        scale: trackDepth ? scale : 1,
         transformOrigin: "top center",
       }}
       className={`sticky mb-12 last:mb-0 overflow-hidden rounded-[1.75rem] border border-white/25 bg-gradient-to-br ${
@@ -320,7 +322,7 @@ function MobileStackedCard({
       {/* Dark depth veil over covered body only */}
       <motion.div
         aria-hidden="true"
-        style={{ opacity: veilOpacity }}
+        style={{ opacity: trackDepth ? veilOpacity : 0 }}
         className="pointer-events-none absolute inset-x-0 bottom-0 top-10 z-10 bg-slate-950"
       />
 
@@ -424,6 +426,9 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
   const flagshipProjects = projects.filter((p) => p.featured)
   const [activeIndex, setActiveIndex] = useState(0)
 
+  const reduceMotion = useReducedMotion()
+  const stackRef = useRef<HTMLDivElement>(null)
+  const stackInView = useInView(stackRef, { margin: "240px 0px" })
   const stageRef = useRef<HTMLDivElement>(null)
   const mobileSentinelRefs = useRef<(HTMLDivElement | null)[]>([])
 
@@ -452,7 +457,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
     const stageTop = stageRef.current.getBoundingClientRect().top + window.scrollY
     const maxScroll = Math.max(1, stageRef.current.offsetHeight - window.innerHeight)
     const targetY = stageTop + (clamped / (flagshipProjects.length - 1)) * maxScroll
-    window.scrollTo({ top: targetY, behavior: "smooth" })
+    window.scrollTo({ top: targetY })
   }
 
   const scrollToMobileCard = (idx: number) => {
@@ -460,7 +465,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
     if (!sentinel) return
     const stickyTop = 76 + idx * 38
     const targetY = sentinel.getBoundingClientRect().top + window.scrollY - stickyTop + 4
-    window.scrollTo({ top: targetY, behavior: "smooth" })
+    window.scrollTo({ top: targetY })
   }
 
   return (
@@ -577,7 +582,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
                     idx={idx}
                     total={flagshipProjects.length}
                     activeIndex={activeIndex}
-                    smoothProgress={smoothProgress}
+                    smoothProgress={reduceMotion ? scrollYProgress : smoothProgress}
                     onSelectSlide={scrollToSlide}
                     onOpenModal={onOpen}
                   />
@@ -600,7 +605,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
           </p>
         </div>
 
-        <div className="relative pb-16">
+        <div ref={stackRef} className="relative pb-16">
           {flagshipProjects.map((project, idx) => (
             <Fragment key={project.id}>
               <div
@@ -614,6 +619,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
                 project={project}
                 idx={idx}
                 total={flagshipProjects.length}
+                trackDepth={stackInView && !reduceMotion}
                 sentinelRefs={mobileSentinelRefs}
                 onScrollToCard={scrollToMobileCard}
                 onOpenModal={onOpen}

@@ -26,11 +26,11 @@ export default function ScrollUp() {
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" })
+    window.scrollTo({ top: 0 })
   }
 
   const scrollToContact = () => {
-    document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })
+    document.querySelector("#contact")?.scrollIntoView()
   }
 
   return (
