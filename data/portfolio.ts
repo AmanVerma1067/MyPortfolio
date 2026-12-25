@@ -24,37 +24,6 @@ export interface ProjectItem {
   cardGradient?: string;
 }
 
-export const aboutStats = [
-  { value: "2094", label: "LeetCode Peak", url: "https://codolio.com/profile/aman1067" },
-  { value: "1,000+", label: "DSA Solved", url: "https://codolio.com/profile/aman1067" },
-  { value: "1st", label: "GDG BitBox 5.0", url: "https://devfolio.co/projects/sahyatri-3ca7" },
-  { value: "8.6", label: "JIIT'27 CGPA" },
-];
-
-export const aboutHighlights = [
-  {
-    key: "backend",
-    title: "Data & Backend Design",
-    description: "High-throughput pipelines, PostgreSQL, MongoDB & Node.js",
-  },
-  {
-    key: "ai",
-    title: "Practical AI Tools",
-    description: "Edge CV, Gemini prompt-chaining, PyTorch & spaCy",
-  },
-  {
-    key: "cp",
-    title: "LeetCode Knight (2094)",
-    description: "1,000+ algorithmic problems · 250-day streak",
-    url: "https://codolio.com/profile/aman1067",
-  },
-  {
-    key: "hackathon",
-    title: "BitBox 5.0 & IEEE '26",
-    description: "1st at GDG BitBox 5.0 · IEEE DELCON 2026 paper",
-  },
-];
-
 export const incomingExperience = {
   role: "Incoming SDE Intern",
   company: "Barco",

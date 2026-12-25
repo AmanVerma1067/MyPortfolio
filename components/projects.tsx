@@ -28,7 +28,6 @@ import {
   ChevronDown,
 } from "lucide-react"
 import ProjectArchive from "./project-archive"
-import ProjectModal from "./project-modal"
 import { projects, type ProjectItem } from "@/data/portfolio"
 
 const railIcons: Record<string, typeof Bus> = {
@@ -403,10 +402,9 @@ function MobileStackedCard({
   )
 }
 
-export default function Projects() {
+export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) => void }) {
   const flagshipProjects = projects.filter((p) => p.featured)
   const [activeIndex, setActiveIndex] = useState(0)
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
 
   const stageRef = useRef<HTMLDivElement>(null)
   const mobileSentinelRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -561,7 +559,7 @@ export default function Projects() {
                     total={flagshipProjects.length}
                     smoothProgress={smoothProgress}
                     onSelectSlide={scrollToSlide}
-                    onOpenModal={setSelectedProject}
+                    onOpenModal={onOpen}
                   />
                 ))}
               </div>
@@ -598,15 +596,14 @@ export default function Projects() {
                 total={flagshipProjects.length}
                 sentinelRefs={mobileSentinelRefs}
                 onScrollToCard={scrollToMobileCard}
-                onOpenModal={setSelectedProject}
+                onOpenModal={onOpen}
               />
             </Fragment>
           ))}
         </div>
       </div>
 
-      <ProjectArchive onOpen={setSelectedProject} />
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectArchive onOpen={onOpen} />
     </section>
   )
 }
