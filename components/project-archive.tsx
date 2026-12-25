@@ -1,8 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Image from "next/image"
-import { Award, Download, ExternalLink, Github, Trophy, Youtube } from "lucide-react"
+import { ArrowLeft, ArrowRight, Award, Download, ExternalLink, Github, Trophy, Youtube } from "lucide-react"
 import { DevfolioIcon } from "./custom-icons"
 import { projects, projectCategories, type ProjectItem } from "@/data/portfolio"
 
@@ -11,19 +11,65 @@ const archiveOnlyProjects = projects.filter((project) => !project.featured)
 export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectItem) => void }) {
   const [activeCategory, setActiveCategory] = useState("All")
   const [includeFeatured, setIncludeFeatured] = useState(false)
+  const track = useRef<HTMLDivElement>(null)
+  const [position, setPosition] = useState(0)
   const baseArchiveList = includeFeatured ? projects : archiveOnlyProjects
   const filteredArchive = baseArchiveList.filter((project) =>
     activeCategory === "All" ? true : project.category.includes(activeCategory)
   )
 
+  function moveTo(index: number) {
+    const list = track.current
+    const item = list?.children[index] as HTMLElement | undefined
+    if (!list || !item || list.scrollWidth <= list.clientWidth) return
+    // Scroll only the archive. scrollIntoView can move the page past the filters.
+    list.scrollTo({ left: item.offsetLeft - (list.children[0] as HTMLElement).offsetLeft })
+  }
+
+  function syncPosition() {
+    const list = track.current
+    if (!list || list.children.length < 2) return
+    const first = list.children[0] as HTMLElement
+    const second = list.children[1] as HTMLElement
+    const stride = second.offsetLeft - first.offsetLeft
+    if (stride > 0) {
+      setPosition(Math.max(0, Math.min(filteredArchive.length - 1, Math.round(list.scrollLeft / stride))))
+    }
+  }
+
+  function selectCategory(category: string) {
+    if (activeCategory === category) return
+    setActiveCategory(category)
+    setPosition(0)
+  }
+
   return (
     <div id="archive" className="section-container scroll-mt-16 border-t border-[#DCE7F7] pt-14 dark:border-sky-400/15">
       <div className="mb-5 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
-        <div>
-          <p className="section-kicker">More work</p>
+        <div className="flex w-full items-center justify-between gap-2 lg:w-auto">
           <h3 className="text-2xl font-extrabold tracking-tight text-[#032D60] dark:text-white">
             Project archive
           </h3>
+          {filteredArchive.length > 1 && (
+            <div className="flex gap-1 md:hidden">
+              {[-1, 1].map((direction) => {
+                const Icon = direction === -1 ? ArrowLeft : ArrowRight
+                const target = position + direction
+                return (
+                  <button
+                    key={direction}
+                    type="button"
+                    aria-label={direction === -1 ? "Previous archive project" : "Next archive project"}
+                    disabled={target < 0 || target >= filteredArchive.length}
+                    onClick={() => moveTo(target)}
+                    className="grid size-11 place-items-center rounded-full border bg-card text-brand-azure shadow-sm transition active:scale-95 disabled:opacity-40 dark:text-sky-300"
+                  >
+                    <Icon size={18} />
+                  </button>
+                )
+              })}
+            </div>
+          )}
         </div>
 
         <div role="group" aria-label="Project categories" className="flex flex-wrap items-center gap-2">
@@ -34,7 +80,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                 key={category}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => selectCategory(category)}
                 className={`min-h-10 rounded-full px-3.5 py-2 text-xs font-semibold transition-all ${
                   active
                     ? "bg-[#0176D3] text-white shadow-sm dark:bg-sky-500 dark:text-slate-950"
@@ -53,31 +99,40 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
           <input
             type="checkbox"
             checked={includeFeatured}
-            onChange={(event) => setIncludeFeatured(event.target.checked)}
+            onChange={(event) => {
+              setIncludeFeatured(event.target.checked)
+              setPosition(0)
+            }}
             className="size-4"
           />
           Include flagship projects
         </label>
         <span role="status" className="font-mono text-xs text-muted-foreground">
+          {filteredArchive.length > 1 && <span className="md:hidden">{position + 1} of </span>}
           {filteredArchive.length} {filteredArchive.length === 1 ? "project" : "projects"}
         </span>
       </div>
 
       {filteredArchive.length === 0 && (
-        <button className="secondary-btn" onClick={() => setActiveCategory("All")}>
+        <button className="secondary-btn" onClick={() => selectCategory("All")}>
           No matches · Clear filter
         </button>
       )}
       <div
         key={activeCategory + includeFeatured}
+        ref={track}
+        onScroll={syncPosition}
         role="region"
         aria-label="Archive projects"
         className="archive-list relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-5 pt-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-3"
       >
-        {filteredArchive.map((project) => (
+        {filteredArchive.map((project, index) => (
           <article
             key={project.id}
             aria-label={project.title}
+            onFocus={(event) => {
+              if (event.target.matches(":focus-visible")) moveTo(index)
+            }}
             className="sf-card group flex min-w-0 flex-none basis-[91%] snap-start flex-col justify-between overflow-hidden only:basis-full md:hover:shadow-sf-md"
           >
             <div>
