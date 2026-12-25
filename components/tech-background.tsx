@@ -19,7 +19,6 @@ export default function TechBackground() {
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
     const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)")
-    if (motionQuery.matches || !finePointerQuery.matches) return
 
     let targetX = 0
     let targetY = 0
@@ -93,13 +92,32 @@ export default function TechBackground() {
       scheduleTick()
     }
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true })
-    document.addEventListener("mouseleave", onPointerLeave, { passive: true })
-
-    return () => {
+    const stopTracking = () => {
       window.removeEventListener("pointermove", onPointerMove)
       document.removeEventListener("mouseleave", onPointerLeave)
       if (rafId !== null) window.cancelAnimationFrame(rafId)
+      rafId = null
+      currentX = currentY = targetX = targetY = 0
+      isActive = false
+      applyVars()
+    }
+
+    const updateTracking = () => {
+      if (motionQuery.matches || !finePointerQuery.matches) {
+        stopTracking()
+        return
+      }
+      window.addEventListener("pointermove", onPointerMove, { passive: true })
+      document.addEventListener("mouseleave", onPointerLeave, { passive: true })
+    }
+
+    updateTracking()
+    motionQuery.addEventListener("change", updateTracking)
+    finePointerQuery.addEventListener("change", updateTracking)
+    return () => {
+      motionQuery.removeEventListener("change", updateTracking)
+      finePointerQuery.removeEventListener("change", updateTracking)
+      stopTracking()
     }
   }, [])
 
@@ -107,7 +125,7 @@ export default function TechBackground() {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="tech-bg-root pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      className="tech-bg-root pointer-events-none fixed inset-0 z-0 overflow-hidden select-none max-md:opacity-65"
     >
       {/* Dual-layer architectural grid + coordinate intersection dots */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(1,118,211,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(1,118,211,0.08)_1px,transparent_1px)] bg-[size:4.5rem_4.5rem] dark:bg-[linear-gradient(rgba(56,189,248,0.09)_1px,transparent_1px),linear-gradient(90deg,rgba(56,189,248,0.09)_1px,transparent_1px)]" />
