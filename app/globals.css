@@ -378,3 +378,23 @@ dialog.sf-modal::backdrop {
     transform: rotate(-360deg);
   }
 }
+
+.archive-list {
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archive-list {
+    scroll-behavior: smooth;
+  }
+}
+
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+.archive-list article > div > button:focus-visible {
+  outline-offset: -4px;
+}

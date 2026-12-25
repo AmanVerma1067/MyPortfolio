@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
 import { Award, Download, ExternalLink, Github, Trophy, Youtube } from "lucide-react"
 import { DevfolioIcon } from "./custom-icons"
 import { projects, projectCategories, type ProjectItem } from "@/data/portfolio"
@@ -69,16 +68,17 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
           No matches · Clear filter
         </button>
       )}
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {filteredArchive.map((project, index) => (
-          <motion.article
+      <div
+        key={activeCategory + includeFeatured}
+        role="region"
+        aria-label="Archive projects"
+        className="archive-list relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-5 pt-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-3"
+      >
+        {filteredArchive.map((project) => (
+          <article
             key={project.id}
-            layout
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.35, delay: index * 0.03 }}
-            className="sf-card-interactive group flex flex-col justify-between overflow-hidden"
+            aria-label={project.title}
+            className="sf-card group flex min-w-0 flex-none basis-[91%] snap-start flex-col justify-between overflow-hidden only:basis-full md:hover:shadow-sf-md"
           >
             <div>
               <button
@@ -96,9 +96,9 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                 />
               </button>
 
-              <div className="space-y-2.5 p-5">
+              <div className="space-y-3 p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#EAF4FF] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0176D3] dark:bg-sky-400/15 dark:text-sky-300">
+                  <span className="rounded-full bg-[#EAF4FF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0176D3] dark:bg-sky-400/15 dark:text-sky-300">
                     {project.category.join(" · ")}
                   </span>
                   {project.badge ? (
@@ -111,7 +111,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                       {project.badge}
                     </span>
                   ) : project.metricBadge ? (
-                    <span className="font-mono text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                       {project.metricBadge}
                     </span>
                   ) : null}
@@ -121,13 +121,13 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                   {project.title}
                 </h4>
 
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {project.description}
                 </p>
 
                 <div className="flex flex-wrap gap-1 pt-1">
                   {project.tags.slice(0, 4).map((tag) => (
-                    <span key={tag} className="badge-tech text-[10px]">
+                    <span key={tag} className="badge-tech text-[11px]">
                       {tag}
                     </span>
                   ))}
@@ -135,14 +135,14 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAF1FB] px-5 py-3.5 dark:border-sky-400/15">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAF1FB] px-4 py-1 sm:px-5 dark:border-sky-400/15">
               <div className="flex flex-wrap items-center gap-3">
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
+                    className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
                   >
                     <Github size={13} />
                     <span>Code</span>
@@ -153,7 +153,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
+                    className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
                   >
                     <ExternalLink size={13} />
                     <span>Live</span>
@@ -164,7 +164,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                     href={project.apkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
+                    className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
                   >
                     <Download size={13} />
                     <span>APK</span>
@@ -175,7 +175,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                     href={project.previewUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
+                    className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
                   >
                     <Youtube size={13} />
                     <span>Video</span>
@@ -186,7 +186,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                     href={project.devfolioUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
+                    className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
                   >
                     <DevfolioIcon size={13} />
                     <span>Devfolio</span>
@@ -197,12 +197,13 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
               <button
                 type="button"
                 onClick={() => onOpen(project)}
-                className="font-mono text-[11px] font-bold text-[#0176D3] hover:underline dark:text-sky-300"
+                aria-label={`Details for ${project.title}`}
+                className="min-h-11 text-sm font-bold text-brand-azure hover:underline dark:text-sky-300"
               >
                 Details →
               </button>
             </div>
-          </motion.article>
+          </article>
         ))}
       </div>
     </div>
