@@ -45,9 +45,9 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
 
   return (
     <div id="archive" className="section-container scroll-mt-16 border-t border-[#DCE7F7] pt-14 dark:border-sky-400/15">
-      <div className="mb-5 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
+      <div className="mb-2 flex flex-col items-start justify-between gap-3 lg:flex-row lg:items-end">
         <div className="flex w-full items-center justify-between gap-2 lg:w-auto">
-          <h3 className="text-2xl font-extrabold tracking-tight text-[#032D60] dark:text-white">
+          <h3 className="text-xl font-extrabold min-[365px]:text-2xl tracking-tight text-[#032D60] dark:text-white">
             Project archive
           </h3>
           {filteredArchive.length > 1 && (
@@ -72,7 +72,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
           )}
         </div>
 
-        <div role="group" aria-label="Project categories" className="flex flex-wrap items-center gap-2">
+        <div role="group" aria-label="Project categories" className="grid w-full grid-cols-2 gap-2 min-[460px]:flex min-[460px]:w-auto min-[460px]:flex-wrap">
           {projectCategories.map((category) => {
             const active = activeCategory === category
             return (
@@ -94,8 +94,8 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
         </div>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-1">
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-xs font-semibold sm:text-sm">
           <input
             type="checkbox"
             checked={includeFeatured}
@@ -105,7 +105,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
             }}
             className="size-4"
           />
-          Include flagship projects
+          Include flagships
         </label>
         <span role="status" className="font-mono text-xs text-muted-foreground">
           {filteredArchive.length > 1 && <span className="md:hidden">{position + 1} of </span>}
@@ -140,7 +140,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                 type="button"
                 onClick={() => onOpen(project)}
                 aria-label={`Inspect ${project.title}`}
-                className="relative block h-44 w-full overflow-hidden border-b border-[#EAF1FB] bg-slate-100 text-left dark:border-sky-400/15 dark:bg-slate-900"
+                className="relative block aspect-[2/1] max-h-48 w-full overflow-hidden border-b border-[#EAF1FB] bg-slate-100 text-left dark:border-sky-400/15 dark:bg-slate-900"
               >
                 <Image
                   src={project.image || "/placeholder.svg"}
@@ -151,7 +151,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                 />
               </button>
 
-              <div className="space-y-3 p-4 sm:p-5">
+              <div className="space-y-2.5 p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-full bg-[#EAF4FF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0176D3] dark:bg-sky-400/15 dark:text-sky-300">
                     {project.category.join(" · ")}
@@ -181,7 +181,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                 </p>
 
                 <div className="flex flex-wrap gap-1 pt-1">
-                  {project.tags.slice(0, 4).map((tag) => (
+                  {project.tags.slice(0, 3).map((tag) => (
                     <span key={tag} className="badge-tech text-[11px]">
                       {tag}
                     </span>
