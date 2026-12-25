@@ -18,6 +18,9 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
     activeCategory === "All" ? true : project.category.includes(activeCategory)
   )
 
+  // Give the first project extra room when it completes a three-column row.
+  const expandFirst = !includeFeatured && activeCategory === "All" && filteredArchive.length % 3 === 2
+
   function moveTo(index: number) {
     const list = track.current
     const item = list?.children[index] as HTMLElement | undefined
@@ -133,25 +136,26 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
             onFocus={(event) => {
               if (event.target.matches(":focus-visible")) moveTo(index)
             }}
-            className="sf-card group flex min-w-0 flex-none basis-[91%] snap-start flex-col justify-between overflow-hidden only:basis-full md:hover:shadow-sf-md"
+            data-expanded={expandFirst && index === 0}
+            className="sf-card group flex min-w-0 flex-none basis-[91%] snap-start flex-col justify-between overflow-hidden only:basis-full md:hover:shadow-sf-md lg:data-[expanded=true]:col-span-2"
           >
-            <div>
+            <div className="lg:group-data-[expanded=true]:grid lg:group-data-[expanded=true]:flex-1 lg:group-data-[expanded=true]:grid-cols-2">
               <button
                 type="button"
                 onClick={() => onOpen(project)}
                 aria-label={`Inspect ${project.title}`}
-                className="relative block aspect-[2/1] max-h-48 w-full overflow-hidden border-b border-[#EAF1FB] bg-slate-100 text-left dark:border-sky-400/15 dark:bg-slate-900"
+                className="relative block aspect-[2/1] max-h-48 w-full overflow-hidden border-b border-[#EAF1FB] bg-slate-100 text-left dark:border-sky-400/15 dark:bg-slate-900 lg:group-data-[expanded=true]:aspect-auto lg:group-data-[expanded=true]:max-h-none"
               >
                 <Image
                   src={project.image || "/placeholder.svg"}
                   alt={project.imageAlt ?? project.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105 lg:group-data-[expanded=true]:bg-[#06172c] lg:group-data-[expanded=true]:object-contain lg:group-data-[expanded=true]:object-center"
                 />
               </button>
 
-              <div className="space-y-2.5 p-4 sm:p-5">
+              <div className="space-y-2.5 self-center p-4 sm:p-5 lg:group-data-[expanded=true]:space-y-5 lg:group-data-[expanded=true]:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-full bg-[#EAF4FF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0176D3] dark:bg-sky-400/15 dark:text-sky-300">
                     {project.category.join(" · ")}
@@ -175,7 +179,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                   ) : null}
                 </div>
 
-                <h4 className="text-base font-bold text-[#032D60] transition-colors group-hover:text-[#0176D3] dark:text-white dark:group-hover:text-sky-300">
+                <h4 className="text-lg font-bold text-[#032D60] lg:group-data-[expanded=true]:text-3xl transition-colors group-hover:text-[#0176D3] dark:text-white dark:group-hover:text-sky-300">
                   {project.title}
                 </h4>
 

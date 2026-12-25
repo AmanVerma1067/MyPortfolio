@@ -2,7 +2,7 @@
   <title>SpendWise conceptual ledger flow</title>
   <desc>Paying a credit card bill reduces cash and card debt in one database transaction. It creates no new expense.</desc>
   <defs>
-    <radialGradient id="light" cx=".5" cy=".55" r=".7">
+    <radialGradient id="light" cx=".5" cy=".5" r=".5">
       <stop stop-color="#104356"/><stop offset="1" stop-color="#06172c"/>
     </radialGradient>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -10,7 +10,9 @@
     </pattern>
   </defs>
   <rect width="640" height="360" fill="url(#light)"/>
-  <rect width="640" height="360" fill="url(#grid)"/>
+  <linearGradient id="edges" x2="0" y2="1"><stop stop-color="black"/><stop offset=".25" stop-color="white"/><stop offset=".75" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+  <mask id="fade"><rect width="640" height="360" fill="url(#edges)"/></mask>
+  <rect width="640" height="360" fill="url(#grid)" mask="url(#fade)"/>
   <g text-anchor="middle">
     <text x="320" y="55" fill="#8af2dc" font-family="monospace" font-size="17" letter-spacing="2">CONCEPTUAL LEDGER FLOW</text>
     <text x="320" y="96" fill="#f0fcff" font-size="30" font-weight="bold">Credit card settlement</text>
