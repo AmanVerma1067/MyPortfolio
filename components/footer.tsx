@@ -1,5 +1,6 @@
 "use client"
 
+import { navItems } from "@/data/navigation"
 import { Github, Linkedin, Youtube, Twitter, FileText } from "lucide-react"
 import { CodolioIcon, DevfolioIcon } from "./custom-icons"
 
@@ -8,17 +9,8 @@ const footerSocialLinks = [
   { href: "https://www.linkedin.com/in/amanverma1067/", icon: Linkedin, label: "LinkedIn" },
   { href: "https://codolio.com/profile/aman1067", icon: CodolioIcon, label: "Codolio" },
   { href: "https://devfolio.co/@Aman1067", icon: DevfolioIcon, label: "Devfolio" },
-  { href: "http://www.youtube.com/@AmanVerma1067yt", icon: Youtube, label: "YouTube" },
+  { href: "https://www.youtube.com/@AmanVerma1067yt", icon: Youtube, label: "YouTube" },
   { href: "https://x.com/Mr_aman__", icon: Twitter, label: "X (Twitter)" },
-]
-
-const footerNav = [
-  { href: "#about", label: "About" },
-  { href: "#capabilities", label: "Capabilities" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#achievements", label: "Achievements" },
-  { href: "#contact", label: "Contact" },
 ]
 
 export default function Footer() {
@@ -51,7 +43,7 @@ export default function Footer() {
               Navigation
             </p>
             <ul className="grid grid-cols-2 gap-2 text-sm">
-              {footerNav.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}

@@ -27,8 +27,8 @@ export default function Home() {
         <Hero />
         <About onOpen={setSelectedProject} />
         <Experience />
-        <Capabilities />
         <Projects onOpen={setSelectedProject} />
+        <Capabilities />
         <Achievements />
         <Contact />
       </main>
