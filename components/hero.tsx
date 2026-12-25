@@ -68,12 +68,12 @@ export default function Hero() {
                 </span>
               </h1>
 
-              <p className="text-lg font-bold leading-snug text-brand-navy dark:text-slate-100 lg:text-2xl">
+              <p className="text-balance text-lg font-bold leading-snug text-brand-navy dark:text-slate-100 lg:text-2xl">
                 Software developer focused on backend systems and data engineering
               </p>
               <p className="mx-auto max-w-xl text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 md:mx-0 lg:text-lg">
-                I built APIs for a multi-tenant platform at DigiFlute. Now I’m working on
-                financial data and transaction integrity with SpendWise while finishing my B.Tech at JIIT Noida in 2027.
+                I built multi-tenant APIs at DigiFlute and now work on SpendWise’s financial ledger.
+                I’m a final-year B.Tech student at JIIT Noida, graduating in 2027.
               </p>
             </div>
 

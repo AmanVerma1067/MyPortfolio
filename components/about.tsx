@@ -11,12 +11,12 @@ export default function About({ onOpen }: { onOpen: (project: ProjectItem) => vo
       <div className="section-container grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
           <h2 className="section-kicker">About me</h2>
-          <p className="max-w-xl text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+          <p className="max-w-xl text-balance text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
             What happens when a request arrives twice?
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-            That’s the kind of problem I like solving. In SpendWise, retrying a payment should leave
-            the same balance. In SahYatri, a late bus reading should still make it into the report.
+            That’s the kind of problem I like solving. In SpendWise, retrying a payment should never
+            count it twice. In SahYatri, a late bus reading should still make it into the report.
             Both projects drew me deeper into database design, data quality and backend engineering.
           </p>
           {spendwise && (
