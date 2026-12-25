@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Brain, Server, Smartphone, Swords, Check, Sparkles, Cpu, Eye, Database, Code, Globe, BookOpen } from "lucide-react"
+import { Brain, Server, Smartphone, Swords, Check, Sparkles, Cpu, Eye, Database, Globe, BookOpen } from "lucide-react"
 import {
   SiCplusplus,
   SiPython,

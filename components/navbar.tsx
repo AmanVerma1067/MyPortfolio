@@ -18,6 +18,7 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
+  const { resolvedTheme, setTheme } = useTheme()
 
   // Keep <meta name="color-scheme"> aligned with active theme
   useEffect(() => {

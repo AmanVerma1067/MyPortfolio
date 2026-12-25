@@ -15,7 +15,6 @@ import Image from "next/image"
 import {
   ExternalLink,
   Github,
-  Download,
   Trophy,
   Play,
   Layers,
