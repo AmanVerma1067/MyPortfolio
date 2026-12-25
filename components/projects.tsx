@@ -42,12 +42,13 @@ interface SlideCardProps {
   project: ProjectItem
   idx: number
   total: number
+  activeIndex: number
   smoothProgress: MotionValue<number>
   onSelectSlide: (idx: number) => void
   onOpenModal: (p: ProjectItem) => void
 }
 
-function SlideCard({ project, idx, total, smoothProgress, onSelectSlide, onOpenModal }: SlideCardProps) {
+function SlideCard({ project, idx, total, activeIndex, smoothProgress, onSelectSlide, onOpenModal }: SlideCardProps) {
   const Icon = railIcons[project.id] || Layers
   const steps = total - 1
   const stepSize = 1 / steps
@@ -101,6 +102,8 @@ function SlideCard({ project, idx, total, smoothProgress, onSelectSlide, onOpenM
       <button
         type="button"
         onClick={() => onSelectSlide(idx)}
+        tabIndex={idx <= activeIndex ? 0 : -1}
+        aria-label={`Show ${project.shortTitle || project.title}`}
         className="relative z-20 flex h-10 w-full shrink-0 cursor-pointer items-center justify-between gap-4 px-6 text-left transition-opacity hover:opacity-90"
       >
         <p className="truncate text-xs font-medium text-sky-100/95">{project.peekTagline}</p>
@@ -122,7 +125,13 @@ function SlideCard({ project, idx, total, smoothProgress, onSelectSlide, onOpenM
       />
 
       {/* Uniform Two-Column Slide Content */}
-      <div className="relative z-0 grid flex-1 grid-cols-1 items-center gap-6 px-6 pb-6 pt-2 lg:grid-cols-2 lg:gap-8 lg:px-9 lg:pb-7">
+      <div
+        ref={(body) => {
+          // Keep covered actions out of the tab order without disabling the exposed header.
+          if (body) body.inert = idx !== activeIndex
+        }}
+        className="slide-body relative z-0 grid flex-1 grid-cols-1 items-center gap-6 px-6 pb-6 pt-2 lg:grid-cols-2 lg:gap-8 lg:px-9 lg:pb-7"
+      >
         <div className="flex flex-col justify-center space-y-3.5">
           <div>
             {project.badge ? (
@@ -316,7 +325,16 @@ function MobileStackedCard({
       />
 
       {/* Mobile Card Body */}
-      <div className="relative z-0 space-y-3.5 px-5 pb-5 pt-1">
+      <div
+        className="relative z-0 space-y-3.5 px-5 pb-5 pt-1"
+        onFocus={(event) => {
+          if (!event.target.matches(":focus-visible")) return
+          const rect = event.target.getBoundingClientRect()
+          if (!event.target.contains(document.elementFromPoint(rect.x + 10, rect.y + 10))) {
+            onScrollToCard(idx)
+          }
+        }}
+      >
         <button
           type="button"
           onClick={() => onOpenModal(project)}
@@ -455,7 +473,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
       {/* ============================================================ */}
       <div ref={stageRef} className="relative hidden lg:block" style={{ height: "420vh" }}>
         <div
-          className="sticky flex flex-col justify-center overflow-hidden px-6"
+          className="sticky flex flex-col justify-center overflow-clip px-6"
           style={{ top: "4.25rem", height: "calc(100vh - 4.25rem)" }}
         >
           <div className="mx-auto w-full max-w-7xl">
@@ -484,6 +502,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
                       <button
                         key={project.id}
                         type="button"
+                        aria-current={isActive ? "step" : undefined}
                         onClick={() => scrollToSlide(idx)}
                         className={`relative flex items-center rounded-full text-left transition-all duration-300 ease-out ${
                           isActive
@@ -557,6 +576,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
                     project={project}
                     idx={idx}
                     total={flagshipProjects.length}
+                    activeIndex={activeIndex}
                     smoothProgress={smoothProgress}
                     onSelectSlide={scrollToSlide}
                     onOpenModal={onOpen}
