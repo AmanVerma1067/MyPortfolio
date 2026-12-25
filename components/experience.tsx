@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Briefcase, Calendar, ShieldCheck, Layers, GitCommitHorizontal, Database, Sparkles } from "lucide-react"
+import { Briefcase, Calendar, ShieldCheck, Layers, GitCommitHorizontal, Database, CheckCircle2 } from "lucide-react"
 import { experiences, incomingExperience } from "@/data/portfolio"
 
 const architectureFlow = [
@@ -22,8 +22,8 @@ export default function Experience() {
           transition={{ duration: 0.45 }}
           className="mb-10 text-center"
         >
-          <p className="section-kicker">Experience</p>
-          <h2 className="section-title">Where I&apos;ve Shipped</h2>
+          <p className="section-kicker">Work</p>
+          <h2 className="section-title">Professional experience</h2>
         </motion.div>
 
         <div className="space-y-6">
@@ -33,30 +33,15 @@ export default function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.4 }}
-            className="sf-card flex flex-col justify-between gap-4 border-[#0176D3]/25 bg-gradient-to-r from-white via-[#F4F9FF] to-[#EAF4FF] p-5 shadow-sf-sm dark:border-sky-400/25 dark:from-[#0D1B36] dark:via-[#0E2244] dark:to-[#112952] sm:flex-row sm:items-center sm:px-7 sm:py-5"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-primary/20 bg-card/90 px-5 py-4 sm:px-8"
           >
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                  <Sparkles size={11} />
-                  {incomingExperience.status}
-                </span>
-                <h3 className="text-lg font-extrabold text-[#032D60] dark:text-white sm:text-xl">
-                  {incomingExperience.role} @ {incomingExperience.company}
-                </h3>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
-                {incomingExperience.summary}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5 sm:justify-end">
-              {incomingExperience.focus.map((item) => (
-                <span key={item} className="badge-tech text-[11px]">
-                  {item}
-                </span>
-              ))}
-            </div>
+            <h3 className="flex items-center gap-3 text-base font-bold sm:text-lg">
+              <span className="size-2 shrink-0 rounded-full bg-teal-500" />
+              {incomingExperience.role} at {incomingExperience.company}
+            </h3>
+            <p className="pl-5 text-sm font-medium text-muted-foreground sm:pl-0">
+              Expected start · {incomingExperience.start}
+            </p>
           </motion.article>
 
           {/* DigiFlute Internship Card */}
@@ -67,7 +52,7 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.45 }}
-              className="sf-card overflow-hidden p-6 shadow-sf-md sm:p-8"
+              className="sf-card overflow-hidden p-5 shadow-sf-md sm:p-8"
             >
               <div className="grid gap-7 lg:grid-cols-[1.2fr_0.8fr] lg:gap-9">
                 <div className="space-y-5">
@@ -88,18 +73,9 @@ export default function Experience() {
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {exp.metrics.map((metric) => (
-                      <div
-                        key={metric.label}
-                        className="rounded-2xl border border-[#DCE7F7] bg-[#F8FBFF] p-3 dark:border-sky-400/15 dark:bg-[#09152B]"
-                      >
-                        <p className="text-base font-extrabold text-[#0176D3] dark:text-sky-400 sm:text-lg">
-                          {metric.value}
-                        </p>
-                        <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300">{metric.label}</p>
-                      </div>
-                    ))}
+                  <div className="space-y-1">
+                    <h4 className="text-lg font-bold">{exp.project}</h4>
+                    <p className="text-sm leading-relaxed sm:text-base">{exp.summary}</p>
                   </div>
 
                   <ul className="space-y-2.5">
@@ -111,13 +87,10 @@ export default function Experience() {
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap gap-1.5 border-t border-[#EAF1FB] pt-4 dark:border-sky-400/15">
-                    {exp.tags.map((tag) => (
-                      <span key={tag} className="badge-tech text-[11px]">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="flex items-start gap-2 border-t pt-4 text-sm text-muted-foreground">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal-700 dark:text-teal-300" />
+                    {exp.testing}
+                  </p>
                 </div>
 
                 {/* Right: Compact Architecture Flow */}

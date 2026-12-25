@@ -65,10 +65,7 @@ export const aboutHighlights = [
 export const incomingExperience = {
   role: "Incoming SDE Intern",
   company: "Barco",
-  status: "Upcoming",
-  focus: ["Full-Stack", "Data Pipelines", "Backend Systems"],
-  summary:
-    "Joining Barco as an SDE Intern while finishing my B.Tech at JIIT Noida (Class of 2027).",
+  start: "January 2027",
 };
 
 export const experiences = [
@@ -77,17 +74,14 @@ export const experiences = [
     company: "DigiFlute Media Lab",
     type: "Remote",
     duration: "May 2026 – Jul 2026",
-    tags: ["PHP", "MongoDB Atlas", "JWT & RBAC", "Multi-Tenant", "PHPUnit", "Postman"],
-    metrics: [
-      { value: "20+", label: "REST APIs" },
-      { value: "5 Tiers", label: "Tenant RBAC" },
-      { value: "8-Dev", label: "Agile Team" },
-    ],
+    project: "Packspec",
+    summary: "A multi-tenant platform where companies manage packaging specifications and track revisions.",
     highlights: [
-      "Built 20+ modular REST APIs in PHP & MongoDB Atlas for Packspec within an 8-person Agile team.",
-      "Implemented JWT auth, 5-tier multi-tenant RBAC, invite onboarding, and plan-based quota guards.",
-      "Added auditable revision versioning and cascading soft-deletes, verified with PHPUnit and Postman.",
+      "Built 20+ REST endpoints in PHP, designed MongoDB Atlas document schemas and wrote modular middleware in an eight-person Agile team.",
+      "Enforced company-level access with JWT and five role tiers. Implemented invitation-based onboarding and subscription quotas.",
+      "Designed workflow transitions, revision history and cascading soft-deletes so teams could audit and recover changes.",
     ],
+    testing: "I tested the API with Postman collections and PHPUnit suites.",
   },
 ];
 
