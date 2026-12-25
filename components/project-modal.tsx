@@ -37,6 +37,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     if (project) {
       if (!dialog.open) {
         dialog.showModal()
+        dialog.scrollTop = 0
       }
     } else if (dialog.open) {
       dialog.close()
@@ -74,10 +75,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby="project-modal-title"
       onClose={onClose}
-      className="sf-modal m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-[2rem] border border-[#DCE7F7] bg-white p-0 text-[#032D60] shadow-2xl dark:border-sky-400/20 dark:bg-[#0A162E] dark:text-white"
+      className="sf-modal m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto overscroll-contain rounded-[2rem] border border-[#DCE7F7] bg-white p-0 text-[#032D60] shadow-2xl dark:border-sky-400/20 dark:bg-[#0A162E] dark:text-white"
     >
       {project && (
         <div className="flex flex-col">
+          <div className="pointer-events-none sticky top-3 z-10 h-0 pr-3">
+            <button
+              type="button"
+              onClick={() => dialogRef.current?.close()}
+              aria-label="Close project details"
+              className="pointer-events-auto ml-auto flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/75 text-white backdrop-blur-md transition-colors hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <X size={18} />
+            </button>
+          </div>
           {/* Media Header (YouTube Demo Embed or High-Res Screenshot) */}
           <div className="relative aspect-video w-full overflow-hidden bg-[#032D60]">
             {embedUrl ? (
@@ -97,15 +108,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="object-cover object-top"
               />
             )}
-
-            <button
-              type="button"
-              onClick={() => dialogRef.current?.close()}
-              aria-label="Close project details"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/75 text-white backdrop-blur-md transition-colors hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <X size={18} />
-            </button>
           </div>
 
           {/* Body */}
