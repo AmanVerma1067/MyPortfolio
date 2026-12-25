@@ -55,20 +55,20 @@ export const projects: ProjectItem[] = [
     featured: true,
     image: "/images/yatri.jpeg",
     category: ["AI/ML & LLM", "Mobile & IoT"],
-    badge: "1st Place · BitBox 5.0 · IEEE DELCON '26",
+    badge: "1st Place · BitBox 5.0",
     badgeType: "winner",
     title: "SahYatri - Smart Bus Assistant",
     shortTitle: "SahYatri",
-    peekTagline: "Edge-AI fleet telemetry running at 15 FPS",
-    metricBadge: "15 FPS · RPi 4",
+    peekTagline: "Bus occupancy and GPS telemetry",
+    metricBadge: "Incremental ETL",
     description:
-      "Edge-AI fleet telemetry running YOLOv5n on Raspberry Pi 4 with live PostgreSQL analytics. Won 1st at GDG BitBox 5.0 and featured in an IEEE DELCON 2026 paper.",
+      "A bus occupancy prototype that pairs Raspberry Pi camera capture with YOLO passenger detection and a dashboard for occupancy and GPS readings.",
     architectureHighlights: [
-      "On-device YOLOv5n inference at 15 FPS on Raspberry Pi 4 with adaptive thresholding.",
-      "Streams time-series passenger occupancy telemetry to PostgreSQL via Node.js APIs.",
-      "Featured in an IEEE DELCON 2026 research paper alongside Flutter and React.js dashboards.",
+      "I built the Node.js ingestion API and PostgreSQL telemetry schema for a four-person team. Monthly partitions organize readings, and a unique camera and timestamp pair filters retries.",
+      "I designed a star schema for historical reports. The incremental Python loader revisits recent data to catch late readings and updates matching rows without double counting.",
+      "The reporting layer preserves past route assignments and checks freshness, completeness and uniqueness. We prototyped on a single vehicle.",
     ],
-    tags: ["YOLOv5", "Raspberry Pi 4", "PostgreSQL", "Node.js", "Flutter"],
+    tags: ["PostgreSQL", "Python", "Node.js", "YOLOv5", "Raspberry Pi"],
     githubUrl: "https://github.com/AmanVerma1067/SahYatri",
     previewUrl: "https://www.youtube.com/watch?v=ESh_J48Pc3w&feature=youtu.be",
     devfolioUrl: "https://devfolio.co/projects/sahyatri-3ca7",
@@ -128,7 +128,7 @@ export const projects: ProjectItem[] = [
     description:
       "Real-time multiplayer chess platform with a Minimax + Stockfish (ELO 1800) AI opponent, spectator rooms, live chat, board replay, and server-side validation.",
     architectureHighlights: [
-      "Hybrid AI engine combining custom Minimax search with Stockfish (ELO 1800) in Flask.",
+      "A Flask service uses an opening book and Stockfish capped at Elo 1800. If the engine is unavailable, it falls back to depth-three Minimax with alpha-beta pruning.",
       "Low-latency Socket.IO rooms with spectator mode, live chat, and full move replay.",
       "Authoritative server-side move validation preventing desyncs.",
     ],
@@ -145,14 +145,14 @@ export const projects: ProjectItem[] = [
     category: ["Mobile & IoT"],
     title: "StudySync - TimeTable App",
     shortTitle: "StudySync",
-    peekTagline: "Offline-first Flutter app used daily at JIIT",
+    peekTagline: "Offline-first schedules for JIIT students",
     metricBadge: "v3.0.0 Live",
     description:
       "Cross-platform timetable and academic calendar shipping across Android, iOS, and Web from one Flutter codebase with instant offline-first local caching.",
     architectureHighlights: [
       "Single Flutter codebase across Android, iOS, and Web (3 tagged releases).",
       "Offline-first local cache rendering schedules immediately without network calls.",
-      "Backed by MongoDB & Express.js APIs in daily use by students at JIIT.",
+      "Backed by MongoDB & Express.js APIs used by students at JIIT.",
     ],
     tags: ["Flutter", "MongoDB", "Express.js", "Offline-First"],
     githubUrl: "https://github.com/AmanVerma1067/StudySync",
@@ -184,6 +184,7 @@ export const projects: ProjectItem[] = [
   {
     id: "vaultdrop",
     image: "/images/vaultdrop.png",
+    imageAlt: "Cloud storage interface preview labeled CloudSphere",
     category: ["Full-Stack Web"],
     title: "VaultDrop",
     metricBadge: "Turso Edge DB",
@@ -234,7 +235,7 @@ export const projects: ProjectItem[] = [
     category: ["AI/ML & LLM", "Mobile & IoT"],
     badge: "Finalist · Innovate 3.0",
     badgeType: "finalist",
-    title: "DriveSure (Drive-Sure)",
+    title: "DriveSure",
     metricBadge: "0–100 Risk Score",
     description:
       "Pay-As-You-Drive telematics risk scoring engine evaluating live IoT sensor streams via REST API to output real-time safety scores.",
@@ -246,12 +247,12 @@ export const projects: ProjectItem[] = [
     image: "/images/ml.png",
     category: ["AI/ML & LLM"],
     title: "Student Performance ML",
-    metricBadge: "Azure + CI/CD",
+    metricBadge: "Regression",
     description:
-      "End-to-end regression pipeline predicting student scores, containerized with Docker and deployed on Azure via CI/CD.",
+      "End-to-end regression pipeline predicting student scores, with Docker packaging and a CI/CD workflow for Azure.",
     tags: ["Python", "Flask", "Docker", "Azure", "Scikit-learn"],
     githubUrl: "https://github.com/AmanVerma1067/Student_Performance-ML-Azure-Deployment",
-    liveUrl: "https://student-ml-app.onrender.com",
+    // Restore https://student-ml-app.onrender.com when the suspended service is available.
   },
   {
     id: "nutri-text",
@@ -313,10 +314,10 @@ export const achievementsList = [
     title: "Research Paper — IEEE DELCON 2026",
     organizer: "IEEE Delhi Section Conference",
     date: "2026",
-    badge: "IEEE Paper 📄",
+    badge: "Submitted",
     accentClass: "from-cyan-500 to-blue-600",
     description:
-      "SahYatri's edge-AI transit telemetry architecture is featured in a research paper for IEEE DELCON 2026.",
+      "First author of a paper on transit occupancy analytics submitted to IEEE DELCON 2026.",
     links: [{ label: "Repository", url: "https://github.com/AmanVerma1067/SahYatri", iconKey: "external" }],
   },
   {

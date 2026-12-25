@@ -29,9 +29,9 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: "Aman Verma | Incoming SDE Intern @ Barco · Full-Stack & Data Engineering",
+  title: "Aman Verma | Software Developer · Backend & Data Engineering",
   description:
-    "Portfolio of Aman Verma — Final-year B.Tech at JIIT Noida (JIIT'27, 8.6 CGPA) and Incoming SDE Intern at Barco. Full-Stack & Data Engineering, scalable backend services, high-throughput pipelines, and practical AI-driven tools. LeetCode Knight (2094 Peak), Winner GDG BitBox 5.0, IEEE DELCON 2026.",
+    "Aman Verma, incoming SDE intern at Barco and final-year B.Tech student at JIIT Noida. Explore backend APIs, PostgreSQL ledger design and transit analytics.",
   keywords: [
     "Aman Verma",
     "Barco SDE Intern",
@@ -49,16 +49,15 @@ export const metadata: Metadata = {
     "PyTorch",
     "Flutter",
     "LeetCode Knight",
-    "IEEE DELCON 2026",
     "JIIT",
     "Portfolio",
   ],
   authors: [{ name: "Aman Verma", url: "https://aman1067.xyz" }],
   creator: "Aman Verma",
   openGraph: {
-    title: "Aman Verma | Incoming SDE Intern @ Barco · Full-Stack & Data Engineering",
+    title: "Aman Verma | Software Developer · Backend & Data Engineering",
     description:
-      "Final-year at JIIT Noida (2027) & Incoming SDE Intern at Barco. Building reliable backend services, data pipelines, and practical AI-driven tools.",
+      "Backend development at DigiFlute, transaction integrity in SpendWise and transit analytics in SahYatri. Incoming SDE intern at Barco.",
     url: "https://aman1067.xyz",
     siteName: "Aman Verma Portfolio",
     type: "website",

@@ -27,13 +27,12 @@ export default function Footer() {
               <div>
                 <h3 className="text-lg font-extrabold text-[#032D60] dark:text-white">Aman Verma</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Incoming SDE Intern @ Barco · Full-Stack &amp; Data Engineering
+                  Incoming SDE Intern at Barco · JIIT Noida ’27
                 </p>
               </div>
             </div>
-            <p className="max-w-sm text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              JIIT Noida &apos;27 · Building reliable backend services, high-throughput data pipelines, and practical
-              AI-driven tools.
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Software development, backend systems and data engineering.
             </p>
           </div>
 
