@@ -24,13 +24,6 @@ export interface ProjectItem {
   cardGradient?: string;
 }
 
-export const heroRoles = [
-  "Full-Stack & Data Engineering",
-  "Scalable Backend Architect",
-  "AI-Driven Systems Builder",
-  "Competitive Programmer",
-];
-
 export const aboutStats = [
   { value: "2094", label: "LeetCode Peak", url: "https://codolio.com/profile/aman1067" },
   { value: "1,000+", label: "DSA Solved", url: "https://codolio.com/profile/aman1067" },

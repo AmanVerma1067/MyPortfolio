@@ -1,22 +1,20 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
 import { Github, Youtube, Linkedin, FileText, Download, Mail } from "lucide-react"
 import Image from "next/image"
 import { DevfolioIcon, CodolioIcon } from "./custom-icons"
-import { heroRoles } from "@/data/portfolio"
+import { incomingExperience } from "@/data/portfolio"
 
 const socialLinks = [
   { href: "https://github.com/AmanVerma1067", icon: Github, label: "GitHub" },
-  { href: "http://www.youtube.com/@AmanVerma1067yt", icon: Youtube, label: "YouTube" },
+  { href: "https://www.youtube.com/@AmanVerma1067yt", icon: Youtube, label: "YouTube" },
   { href: "https://www.linkedin.com/in/amanverma1067/", icon: Linkedin, label: "LinkedIn" },
   { href: "https://devfolio.co/@Aman1067", icon: DevfolioIcon, label: "Devfolio" },
   { href: "https://codolio.com/profile/aman1067", icon: CodolioIcon, label: "Codolio" },
 ]
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0)
   const shouldReduceMotion = useReducedMotion()
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
@@ -27,17 +25,6 @@ export default function Hero() {
   const tiltRotateX = useTransform(smoothY, [-0.5, 0.5], [7, -7])
   const ringParallaxX = useTransform(smoothX, [-0.5, 0.5], [14, -14])
   const ringParallaxY = useTransform(smoothY, [-0.5, 0.5], [14, -14])
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % heroRoles.length)
-    }, 3000)
-    return () => clearInterval(timer)
-  }, [])
-
-  const handleContactClick = () => {
-    document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })
-  }
 
   const handlePortraitPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (shouldReduceMotion || e.pointerType === "touch") return
@@ -55,85 +42,68 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[radial-gradient(circle_at_20%_20%,rgba(1,118,211,0.12),transparent_32%),linear-gradient(135deg,rgba(248,251,255,0.48)_0%,rgba(234,244,255,0.55)_100%)] pt-24 pb-16 transition-colors duration-300 dark:bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.12),transparent_30%),linear-gradient(135deg,rgba(5,13,30,0.52)_0%,rgba(12,29,61,0.58)_100%)]"
+      className="relative overflow-hidden bg-[radial-gradient(circle_at_20%_20%,rgba(1,118,211,0.12),transparent_32%),linear-gradient(135deg,rgba(248,251,255,0.48)_0%,rgba(234,244,255,0.55)_100%)] pt-24 pb-12 md:pb-16 transition-colors duration-300 dark:bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.12),transparent_30%),linear-gradient(135deg,rgba(5,13,30,0.52)_0%,rgba(12,29,61,0.58)_100%)]"
     >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(1,118,211,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(1,118,211,0.05)_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-50 dark:opacity-25" />
 
-      <div className="container relative mx-auto px-6">
-        <div className="grid min-h-[calc(100vh-6rem)] items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div className="container relative mx-auto px-5 sm:px-6">
+        <div className="grid items-center gap-7 md:min-h-[calc(100svh-10rem)] md:grid-cols-[1.25fr_1fr] md:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
           {/* Left Section */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
-            className="max-w-2xl space-y-8 text-center lg:text-left"
+            className="min-w-0 max-w-2xl space-y-6 text-center md:text-left lg:space-y-8"
           >
-            <div className="space-y-5">
-              <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#0176D3]/20 bg-white/85 px-4 py-2 text-sm font-medium text-[#032D60] shadow-sm backdrop-blur dark:border-sky-400/20 dark:bg-[#0D1B36]/80 dark:text-slate-200 lg:mx-0">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.9)] animate-pulse" />
-                Incoming SDE Intern @ Barco · JIIT&apos;27
+            <div className="space-y-3 lg:space-y-5">
+              <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#0176D3]/20 bg-white/85 px-3 py-2 text-xs lg:text-sm font-medium text-[#032D60] shadow-sm backdrop-blur dark:border-sky-400/20 dark:bg-[#0D1B36]/80 dark:text-slate-200 md:mx-0">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.9)]" />
+                {incomingExperience.role} at {incomingExperience.company}
               </div>
 
-              <h1 className="text-5xl font-extrabold tracking-tight text-[#032D60] dark:text-white md:text-7xl">
+              <h1 className="text-[clamp(2.5rem,12vw,3.75rem)] font-extrabold leading-[1.12] tracking-tight text-[#032D60] dark:text-white md:text-[3.25rem] lg:text-[4rem] xl:text-7xl">
                 Aman{" "}
                 <span className="bg-gradient-to-r from-[#0176D3] via-[#00A1E0] to-indigo-500 bg-clip-text text-transparent dark:from-sky-400 dark:via-cyan-300 dark:to-indigo-300">
                   Verma
                 </span>
               </h1>
 
-              {/* Smooth Role Line */}
-              <div className="flex h-8 items-center justify-center gap-3 text-lg font-semibold text-[#032D60]/85 dark:text-slate-200 sm:text-xl md:text-2xl lg:justify-start">
-                <span className="hidden h-0.5 w-8 rounded-full bg-gradient-to-r from-[#0176D3] to-[#00A1E0] sm:inline-block" />
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={heroRoles[roleIndex]}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
-                    className="inline-block whitespace-nowrap"
-                  >
-                    {heroRoles[roleIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-
-              <p className="mx-auto max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 md:text-lg lg:mx-0">
-                Final-year student at JIIT Noida (2027) and Incoming SDE Intern at Barco. I build reliable backend
-                services, high-throughput data pipelines, and practical AI-driven tools with Next.js, Node.js, Python,
-                and PostgreSQL/MongoDB.
+              <p className="text-lg font-bold leading-snug text-brand-navy dark:text-slate-100 lg:text-2xl">
+                Software developer focused on backend systems and data engineering
+              </p>
+              <p className="mx-auto max-w-xl text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 md:mx-0 lg:text-lg">
+                I built APIs for a multi-tenant platform at DigiFlute. Now I’m working on
+                financial data and transaction integrity with SpendWise while finishing my B.Tech at JIIT Noida in 2027.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start">
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0176D3] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0176D3]/25 transition-all duration-300 hover:-translate-y-1 hover:bg-[#0B5CAB] active:translate-y-0 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-              >
-                <FileText size={17} />
-                <span>View Resume</span>
+            <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start sm:gap-3">
+              <div className="inline-flex items-center rounded-full bg-brand-blue text-white shadow-md shadow-blue-600/15 dark:bg-sky-400 dark:text-slate-950">
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center gap-2 rounded-l-full px-3 text-sm font-semibold hover:bg-black/10 sm:px-5"
+                >
+                  <FileText size={16} /> View Resume
+                </a>
+                <a
+                  href="/resume.pdf"
+                  download="Aman_Verma_Resume.pdf"
+                  aria-label="Download Resume"
+                  title="Download Resume"
+                  className="grid size-11 place-items-center rounded-r-full border-l border-white/30 hover:bg-black/10 dark:border-slate-900/20"
+                >
+                  <Download size={17} />
+                </a>
+              </div>
+              <a href="#contact" className="secondary-btn min-h-11 px-3 py-2 sm:px-5">
+                <Mail size={16} className="hidden min-[360px]:block" />
+                Contact
               </a>
-              <a
-                href="/resume.pdf"
-                download="Aman_Verma_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-full border border-[#DCE7F7] bg-white/85 px-5 py-3 text-sm font-semibold text-[#032D60] shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#0176D3]/40 hover:text-[#0176D3] active:translate-y-0 dark:border-white/10 dark:bg-[#0D1B36]/80 dark:text-white dark:hover:text-sky-300"
-              >
-                <Download size={17} />
-                <span>Download Resume</span>
-              </a>
-              <button
-                type="button"
-                onClick={handleContactClick}
-                className="inline-flex items-center gap-2 rounded-full border border-[#0176D3]/50 bg-[#EAF4FF]/70 px-5 py-3 text-sm font-semibold text-[#0176D3] transition-all duration-300 hover:-translate-y-1 hover:bg-[#0176D3] hover:text-white active:translate-y-0 dark:border-sky-400/40 dark:bg-sky-950/30 dark:text-sky-300 dark:hover:bg-sky-500 dark:hover:text-slate-950"
-              >
-                <Mail size={17} />
-                <span>Contact Me</span>
-              </button>
             </div>
 
-            <div className="flex justify-center gap-3 pt-4 lg:justify-start">
+            <div className="flex justify-center gap-2 md:justify-start sm:gap-3">
               {socialLinks.map((social) => (
                 <motion.a
                   key={social.label}
@@ -160,7 +130,7 @@ export default function Hero() {
             onPointerMove={handlePortraitPointerMove}
             onPointerLeave={handlePortraitPointerLeave}
             style={{ perspective: 1100 }}
-            className="relative mt-8 flex items-center justify-center justify-self-center lg:mt-0"
+            className="relative order-first flex items-center justify-center justify-self-center md:order-last"
           >
             {/* Ambient radial aura behind the portrait (tuned for light & dark contrast) */}
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-[96%] w-[112%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(1,118,211,0.22)_0%,rgba(0,161,224,0.14)_44%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(56,189,248,0.24)_0%,rgba(99,102,241,0.16)_46%,transparent_74%)]" />
@@ -232,7 +202,7 @@ export default function Hero() {
                   ? undefined
                   : { rotateX: tiltRotateX, rotateY: tiltRotateY, transformStyle: "preserve-3d" }
               }
-              className="group relative z-10 aspect-square w-[17.5rem] drop-shadow-[0_24px_40px_rgba(3,45,96,0.18)] sm:w-[21rem] lg:w-[24.5rem] xl:w-[26rem] dark:drop-shadow-[0_26px_46px_rgba(2,8,23,0.74)]"
+              className="group relative z-10 aspect-square w-[10rem] min-[380px]:w-[12rem] drop-shadow-[0_24px_40px_rgba(3,45,96,0.18)] sm:w-[14rem] md:w-[18rem] lg:w-[24.5rem] xl:w-[26rem] dark:drop-shadow-[0_26px_46px_rgba(2,8,23,0.74)]"
             >
               {/* Gradient hairline portal rim */}
               <div className="hero-portal-shape relative h-full w-full overflow-hidden bg-gradient-to-br from-[#0176D3]/50 via-[#00A1E0]/35 to-indigo-500/45 p-[2px] dark:from-sky-400/45 dark:via-cyan-300/30 dark:to-indigo-400/45">
@@ -242,7 +212,7 @@ export default function Hero() {
                       src="/images/profile.png"
                       alt="Aman Verma profile portrait"
                       fill
-                      sizes="(max-width: 640px) 280px, (max-width: 1024px) 336px, 416px"
+                      sizes="(max-width: 639px) 192px, (max-width: 767px) 224px, (max-width: 1023px) 288px, 416px"
                       priority
                       fetchPriority="high"
                       className="object-cover object-[50%_5%] transition-transform duration-700 ease-out group-hover:scale-[1.035]"
