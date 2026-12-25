@@ -1,5 +1,6 @@
 "use client"
 
+import { navItems } from "@/data/navigation"
 import { Github, Linkedin, Youtube, Twitter, FileText } from "lucide-react"
 import { CodolioIcon, DevfolioIcon } from "./custom-icons"
 
@@ -8,17 +9,8 @@ const footerSocialLinks = [
   { href: "https://www.linkedin.com/in/amanverma1067/", icon: Linkedin, label: "LinkedIn" },
   { href: "https://codolio.com/profile/aman1067", icon: CodolioIcon, label: "Codolio" },
   { href: "https://devfolio.co/@Aman1067", icon: DevfolioIcon, label: "Devfolio" },
-  { href: "http://www.youtube.com/@AmanVerma1067yt", icon: Youtube, label: "YouTube" },
+  { href: "https://www.youtube.com/@AmanVerma1067yt", icon: Youtube, label: "YouTube" },
   { href: "https://x.com/Mr_aman__", icon: Twitter, label: "X (Twitter)" },
-]
-
-const footerNav = [
-  { href: "#about", label: "About" },
-  { href: "#capabilities", label: "Capabilities" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#achievements", label: "Achievements" },
-  { href: "#contact", label: "Contact" },
 ]
 
 export default function Footer() {
@@ -35,13 +27,12 @@ export default function Footer() {
               <div>
                 <h3 className="text-lg font-extrabold text-[#032D60] dark:text-white">Aman Verma</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Incoming SDE Intern @ Barco · Full-Stack &amp; Data Engineering
+                  Incoming SDE Intern at Barco · JIIT Noida ’27
                 </p>
               </div>
             </div>
-            <p className="max-w-sm text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              JIIT Noida &apos;27 · Building reliable backend services, high-throughput data pipelines, and practical
-              AI-driven tools.
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Software development, backend systems and data engineering.
             </p>
           </div>
 
@@ -51,7 +42,7 @@ export default function Footer() {
               Navigation
             </p>
             <ul className="grid grid-cols-2 gap-2 text-sm">
-              {footerNav.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}

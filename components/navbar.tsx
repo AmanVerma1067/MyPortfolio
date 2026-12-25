@@ -5,34 +5,22 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X, Sun, Moon, FileText, ArrowUpRight } from "lucide-react"
 import { useTheme } from "next-themes"
 
-const navItems = [
-  { href: "#about", label: "About" },
-  { href: "#capabilities", label: "Capabilities" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#achievements", label: "Achievements" },
-  { href: "#contact", label: "Contact" },
-]
+import { navItems } from "@/data/navigation"
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
-  const [mounted, setMounted] = useState(false)
   const { resolvedTheme, setTheme } = useTheme()
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   // Keep <meta name="color-scheme"> aligned with active theme
   useEffect(() => {
-    if (!mounted || !resolvedTheme) return
+    if (!resolvedTheme) return
     const meta = document.querySelector('meta[name="color-scheme"]')
     if (meta) {
       meta.setAttribute("content", resolvedTheme)
     }
-  }, [mounted, resolvedTheme])
+  }, [resolvedTheme])
 
   // Lightweight scroll elevation + IntersectionObserver section tracking
   useEffect(() => {
@@ -71,7 +59,7 @@ export default function Navbar() {
   const handleNavClick = (href: string) => {
     setIsMenuOpen(false)
     const target = document.querySelector(href)
-    target?.scrollIntoView({ behavior: "smooth" })
+    target?.scrollIntoView()
   }
 
   const toggleTheme = () => {
@@ -94,17 +82,17 @@ export default function Navbar() {
             e.preventDefault()
             handleNavClick("#home")
           }}
-          className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0176D3] rounded-xl"
+          className="group flex items-center gap-2 sm:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0176D3] rounded-xl"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0176D3] to-[#00A1E0] font-mono text-sm font-bold text-white shadow-sm shadow-[#0176D3]/30 transition-transform duration-200 group-hover:scale-105">
             AV
           </span>
-          <span className="flex flex-col leading-tight">
+          <span className="hidden flex-col leading-tight min-[355px]:flex">
             <span className="text-sm font-extrabold tracking-tight text-[#032D60] dark:text-white sm:text-base">
               Aman Verma
             </span>
             <span className="hidden font-mono text-[10px] font-medium uppercase tracking-wider text-[#0176D3] dark:text-sky-400 sm:block">
-              Full-Stack · Data &amp; AI
+              Backend · Data · AI
             </span>
           </span>
         </a>
@@ -116,6 +104,7 @@ export default function Navbar() {
             return (
               <button
                 key={item.href}
+                aria-current={isActive ? "location" : undefined}
                 type="button"
                 onClick={() => handleNavClick(item.href)}
                 className={`relative rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0176D3] ${
@@ -135,10 +124,11 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={mounted ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode` : "Toggle color theme"}
+            aria-label="Toggle color theme"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE7F7] bg-white text-[#032D60] shadow-sm transition-all hover:border-[#0176D3] hover:text-[#0176D3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0176D3] dark:border-sky-400/20 dark:bg-[#0D1B36] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
           >
-            {mounted ? resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} /> : <Moon size={18} />}
+            <Sun className="hidden dark:block" size={18} />
+            <Moon className="dark:hidden" size={18} />
           </button>
 
           <a
@@ -168,10 +158,11 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={mounted ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode` : "Toggle color theme"}
+            aria-label="Toggle color theme"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE7F7] bg-white text-[#032D60] dark:border-sky-400/20 dark:bg-[#0D1B36] dark:text-slate-100"
           >
-            {mounted ? resolvedTheme === "dark" ? <Sun size={17} /> : <Moon size={17} /> : <Moon size={17} />}
+            <Sun className="hidden dark:block" size={17} />
+            <Moon className="dark:hidden" size={17} />
           </button>
 
           <button
@@ -202,7 +193,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-x-4 top-20 z-40 rounded-3xl border border-[#DCE7F7] bg-white p-5 shadow-sf-lg dark:border-sky-400/20 dark:bg-[#0A162E] lg:hidden"
+              className="fixed inset-x-4 top-20 z-40 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-[#DCE7F7] bg-white p-5 shadow-sf-lg dark:border-sky-400/20 dark:bg-[#0A162E] lg:hidden"
             >
               <div className="flex flex-col gap-1.5">
                 {navItems.map((item) => {
@@ -210,6 +201,7 @@ export default function Navbar() {
                   return (
                     <button
                       key={item.href}
+                      aria-current={isActive ? "location" : undefined}
                       type="button"
                       onClick={() => handleNavClick(item.href)}
                       className={`flex items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-semibold transition-colors ${

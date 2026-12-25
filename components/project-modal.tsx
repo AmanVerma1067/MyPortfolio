@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import Image from "next/image"
-import { X, Github, ExternalLink, Youtube, Download, Trophy, Award, CheckCircle2 } from "lucide-react"
+import { X, Github, Map, ExternalLink, Youtube, Download, Trophy, Award, CheckCircle2 } from "lucide-react"
 import { DevfolioIcon } from "./custom-icons"
 import type { ProjectItem } from "@/data/portfolio"
 
@@ -37,6 +37,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     if (project) {
       if (!dialog.open) {
         dialog.showModal()
+        dialog.scrollTop = 0
       }
     } else if (dialog.open) {
       dialog.close()
@@ -74,10 +75,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby="project-modal-title"
       onClose={onClose}
-      className="sf-modal m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-[2rem] border border-[#DCE7F7] bg-white p-0 text-[#032D60] shadow-2xl dark:border-sky-400/20 dark:bg-[#0A162E] dark:text-white"
+      className="sf-modal m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto overscroll-contain rounded-[2rem] border border-[#DCE7F7] bg-white p-0 text-[#032D60] shadow-2xl dark:border-sky-400/20 dark:bg-[#0A162E] dark:text-white"
     >
       {project && (
         <div className="flex flex-col">
+          <div className="pointer-events-none sticky top-3 z-10 h-0 pr-3">
+            <button
+              type="button"
+              onClick={() => dialogRef.current?.close()}
+              aria-label="Close project details"
+              className="pointer-events-auto ml-auto flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/75 text-white backdrop-blur-md transition-colors hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <X size={18} />
+            </button>
+          </div>
           {/* Media Header (YouTube Demo Embed or High-Res Screenshot) */}
           <div className="relative aspect-video w-full overflow-hidden bg-[#032D60]">
             {embedUrl ? (
@@ -91,21 +102,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             ) : (
               <Image
                 src={project.image || "/placeholder.svg"}
-                alt={project.title}
+                alt={project.imageAlt ?? project.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="object-cover object-top"
               />
             )}
-
-            <button
-              type="button"
-              onClick={() => dialogRef.current?.close()}
-              aria-label="Close project details"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/75 text-white backdrop-blur-md transition-colors hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <X size={18} />
-            </button>
           </div>
 
           {/* Body */}
@@ -115,6 +117,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.category.join(" · ")}
               </span>
 
+              {project.status && <span className="badge-tech">{project.status}</span>}
               {project.metricBadge && (
                 <span className="rounded-full border border-[#DCE7F7] bg-[#F8FBFF] px-3 py-1 font-mono text-xs font-semibold text-[#032D60] dark:border-sky-400/20 dark:bg-[#0F2142] dark:text-sky-200">
                   {project.metricBadge}
@@ -145,12 +148,19 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </h4>
                 <ul className="space-y-2">
                   {project.architectureHighlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-xs leading-relaxed text-[#032D60]/85 dark:text-slate-200 sm:text-sm">
+                    <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#032D60]/85 dark:text-slate-200">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {project.nextSteps && (
+              <div>
+                <h4 className="font-semibold">Planned work</h4>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{project.nextSteps}</p>
               </div>
             )}
 
@@ -185,6 +195,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 >
                   <Github size={15} />
                   <span>View Source Code</span>
+                </a>
+              )}
+              {project.roadmapUrl && (
+                <a href={project.roadmapUrl} target="_blank" rel="noopener noreferrer" className="secondary-btn py-2.5">
+                  <Map size={15} />
+                  Roadmap
                 </a>
               )}
               {project.previewUrl && (

@@ -7,6 +7,17 @@ import { ArrowUp, Mail } from "lucide-react"
 export default function ScrollUp() {
   const [isVisible, setIsVisible] = useState(false)
 
+  const [overProjects, setOverProjects] = useState(false)
+
+  useEffect(() => {
+    const projects = document.getElementById("projects")
+    if (!projects) return
+    // Reserve the bottom corner for card controls on compact screens.
+    const observer = new IntersectionObserver(([entry]) => setOverProjects(entry.isIntersecting))
+    observer.observe(projects)
+    return () => observer.disconnect()
+  }, [])
+
   useEffect(() => {
     const handleScroll = () => setIsVisible(window.scrollY >= 380)
     handleScroll()
@@ -15,15 +26,15 @@ export default function ScrollUp() {
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" })
+    window.scrollTo({ top: 0 })
   }
 
   const scrollToContact = () => {
-    document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })
+    document.querySelector("#contact")?.scrollIntoView()
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6 lg:bottom-8 lg:right-8">
+    <div className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex-col items-end gap-2 sm:right-6 lg:bottom-8 lg:right-8 ${overProjects ? "hidden min-[1536px]:flex" : "flex"}`}>
       <AnimatePresence>
         {isVisible && (
           <motion.button

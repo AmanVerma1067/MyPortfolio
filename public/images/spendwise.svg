@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" font-family="system-ui, sans-serif">
+  <title>SpendWise conceptual ledger flow</title>
+  <desc>Paying a credit card bill reduces cash and card debt in one database transaction. It creates no new expense.</desc>
+  <defs>
+    <radialGradient id="light" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#104356"/><stop offset="1" stop-color="#06172c"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.2" fill="#66eed6" opacity=".22"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#light)"/>
+  <linearGradient id="edges" x2="0" y2="1"><stop stop-color="black"/><stop offset=".25" stop-color="white"/><stop offset=".75" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+  <mask id="fade"><rect width="640" height="360" fill="url(#edges)"/></mask>
+  <rect width="640" height="360" fill="url(#grid)" mask="url(#fade)"/>
+  <g text-anchor="middle">
+    <text x="320" y="55" fill="#8af2dc" font-family="monospace" font-size="17" letter-spacing="2">CONCEPTUAL LEDGER FLOW</text>
+    <text x="320" y="96" fill="#f0fcff" font-size="30" font-weight="bold">Credit card settlement</text>
+    <path d="M120 186H520" stroke="#52e1c7" stroke-width="3" stroke-dasharray="6 6"/>
+    <g stroke="#78ecdc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m240 178 8 8-8 8m184-16 8 8-8 8"/>
+      <rect x="54" y="128" width="156" height="116" rx="17" fill="#112e41" stroke="#307a81" stroke-width="2"/>
+      <path d="M111 166l21-13 21 13zm4 8v14m11-14v14m12-14v14m11-14v14m-39 7h44"/>
+      <rect x="430" y="128" width="156" height="116" rx="17" fill="#112e41" stroke="#307a81" stroke-width="2"/>
+      <rect x="485" y="157" width="46" height="33" rx="5"/><path d="M486 168h44m-36 12h9"/>
+      <circle cx="320" cy="186" r="52" fill="#0b3b46" stroke="#288d89" stroke-width="2"/>
+      <rect x="301" y="180" width="38" height="28" rx="5"/>
+      <path d="M308 180v-9a12 12 0 0 1 24 0v9m-19 13 5 5 10-11"/>
+    </g>
+    <g fill="#fff" font-size="21" font-weight="600">
+      <text x="132" y="226">Cash ↓</text><text x="508" y="226">Card debt ↓</text>
+    </g>
+    <text x="320" y="296" fill="#affff1" font-size="23" font-weight="500">One transaction · No new expense</text>
+  </g>
+</svg>

@@ -4,6 +4,8 @@ import { Fragment, useState, useRef, useEffect } from "react"
 import {
   motion,
   AnimatePresence,
+  useInView,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -15,10 +17,7 @@ import Image from "next/image"
 import {
   ExternalLink,
   Github,
-  Youtube,
-  Download,
   Trophy,
-  Award,
   Play,
   Layers,
   Bus,
@@ -30,9 +29,8 @@ import {
   ChevronUp,
   ChevronDown,
 } from "lucide-react"
-import { DevfolioIcon } from "./custom-icons"
-import ProjectModal from "./project-modal"
-import { projects, projectCategories, type ProjectItem } from "@/data/portfolio"
+import ProjectArchive from "./project-archive"
+import { projects, type ProjectItem } from "@/data/portfolio"
 
 const railIcons: Record<string, typeof Bus> = {
   sahyatri: Bus,
@@ -46,12 +44,13 @@ interface SlideCardProps {
   project: ProjectItem
   idx: number
   total: number
+  activeIndex: number
   smoothProgress: MotionValue<number>
   onSelectSlide: (idx: number) => void
   onOpenModal: (p: ProjectItem) => void
 }
 
-function SlideCard({ project, idx, total, smoothProgress, onSelectSlide, onOpenModal }: SlideCardProps) {
+function SlideCard({ project, idx, total, activeIndex, smoothProgress, onSelectSlide, onOpenModal }: SlideCardProps) {
   const Icon = railIcons[project.id] || Layers
   const steps = total - 1
   const stepSize = 1 / steps
@@ -105,7 +104,9 @@ function SlideCard({ project, idx, total, smoothProgress, onSelectSlide, onOpenM
       <button
         type="button"
         onClick={() => onSelectSlide(idx)}
-        className="relative z-20 flex h-10 w-full shrink-0 cursor-pointer items-center justify-between gap-4 px-6 text-left transition-opacity hover:opacity-90"
+        tabIndex={idx <= activeIndex ? 0 : -1}
+        aria-label={`Show ${project.shortTitle || project.title}`}
+        className="relative z-20 flex h-10 focus-visible:outline-offset-[-4px] w-full shrink-0 cursor-pointer items-center justify-between gap-4 px-6 text-left transition-opacity hover:opacity-90"
       >
         <p className="truncate text-xs font-medium text-sky-100/95">{project.peekTagline}</p>
         <div className="flex shrink-0 items-center gap-2">
@@ -126,8 +127,14 @@ function SlideCard({ project, idx, total, smoothProgress, onSelectSlide, onOpenM
       />
 
       {/* Uniform Two-Column Slide Content */}
-      <div className="relative z-0 grid flex-1 grid-cols-1 items-center gap-6 px-6 pb-6 pt-2 lg:grid-cols-2 lg:gap-8 lg:px-9 lg:pb-7">
-        <div className="flex flex-col justify-center space-y-3.5">
+      <div
+        ref={(body) => {
+          // Keep covered actions out of the tab order without disabling the exposed header.
+          if (body) body.inert = idx !== activeIndex
+        }}
+        className="slide-body relative z-0 grid flex-1 grid-cols-1 items-center gap-6 px-6 pb-6 pt-2 lg:grid-cols-2 lg:gap-8 lg:px-9 lg:pb-7"
+      >
+        <div className="slide-copy flex flex-col justify-center space-y-3.5">
           <div>
             {project.badge ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-[11px] font-bold text-amber-200 ring-1 ring-amber-300/35">
@@ -147,7 +154,7 @@ function SlideCard({ project, idx, total, smoothProgress, onSelectSlide, onOpenM
 
           <p className="line-clamp-3 text-sm leading-relaxed text-sky-50/90">{project.description}</p>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="slide-tags flex flex-wrap gap-1.5">
             {project.tags.slice(0, 5).map((tag) => (
               <span
                 key={tag}
@@ -158,7 +165,7 @@ function SlideCard({ project, idx, total, smoothProgress, onSelectSlide, onOpenM
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="slide-actions flex flex-wrap items-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => onOpenModal(project)}
@@ -224,6 +231,7 @@ interface MobileStackedCardProps {
   project: ProjectItem
   idx: number
   total: number
+  trackDepth: boolean
   sentinelRefs: React.MutableRefObject<(HTMLDivElement | null)[]>
   onScrollToCard: (idx: number) => void
   onOpenModal: (p: ProjectItem) => void
@@ -233,6 +241,7 @@ function MobileStackedCard({
   project,
   idx,
   total,
+  trackDepth,
   sentinelRefs,
   onScrollToCard,
   onOpenModal,
@@ -244,11 +253,11 @@ function MobileStackedCard({
   const veilOpacity = useSpring(rawVeil, { stiffness: 260, damping: 32, mass: 0.3 })
 
   useEffect(() => {
-    if (idx === total - 1) return
+    if (!trackDepth || idx === total - 1) return
 
-    let ticking = false
+    let frame: number | undefined
     const updateDepth = () => {
-      ticking = false
+      frame = undefined
       let buriedDepth = 0
       const coverDistance = 240
 
@@ -266,27 +275,25 @@ function MobileStackedCard({
     }
 
     const onScroll = () => {
-      if (!ticking) {
-        ticking = true
-        window.requestAnimationFrame(updateDepth)
-      }
+      if (frame === undefined) frame = window.requestAnimationFrame(updateDepth)
     }
 
     updateDepth()
     window.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("resize", onScroll, { passive: true })
     return () => {
+      if (frame !== undefined) window.cancelAnimationFrame(frame)
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
     }
-  }, [idx, total, sentinelRefs, rawScale, rawVeil])
+  }, [idx, total, trackDepth, sentinelRefs, rawScale, rawVeil])
 
   return (
     <motion.article
       style={{
         top: `calc(4.75rem + ${idx * 38}px)`,
         zIndex: idx + 1,
-        scale,
+        scale: trackDepth ? scale : 1,
         transformOrigin: "top center",
       }}
       className={`sticky mb-12 last:mb-0 overflow-hidden rounded-[1.75rem] border border-white/25 bg-gradient-to-br ${
@@ -297,7 +304,7 @@ function MobileStackedCard({
       <button
         type="button"
         onClick={() => onScrollToCard(idx)}
-        className="relative z-20 flex h-10 w-full cursor-pointer items-center justify-between gap-3 px-5 text-left"
+        className="relative z-20 flex h-10 focus-visible:outline-offset-[-4px] w-full cursor-pointer items-center justify-between gap-3 px-5 text-left"
       >
         <span className="truncate text-[11px] font-medium text-sky-100/95">
           {project.peekTagline || project.category.join(" · ")}
@@ -315,12 +322,21 @@ function MobileStackedCard({
       {/* Dark depth veil over covered body only */}
       <motion.div
         aria-hidden="true"
-        style={{ opacity: veilOpacity }}
+        style={{ opacity: trackDepth ? veilOpacity : 0 }}
         className="pointer-events-none absolute inset-x-0 bottom-0 top-10 z-10 bg-slate-950"
       />
 
       {/* Mobile Card Body */}
-      <div className="relative z-0 space-y-3.5 px-5 pb-5 pt-1">
+      <div
+        className="relative z-0 space-y-3.5 px-5 pb-5 pt-1"
+        onFocus={(event) => {
+          if (!event.target.matches(":focus-visible")) return
+          const rect = event.target.getBoundingClientRect()
+          if (!event.target.contains(document.elementFromPoint(rect.x + 10, rect.y + 10))) {
+            onScrollToCard(idx)
+          }
+        }}
+      >
         <button
           type="button"
           onClick={() => onOpenModal(project)}
@@ -406,15 +422,13 @@ function MobileStackedCard({
   )
 }
 
-export default function Projects() {
+export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) => void }) {
   const flagshipProjects = projects.filter((p) => p.featured)
-  const archiveOnlyProjects = projects.filter((p) => !p.featured)
-
   const [activeIndex, setActiveIndex] = useState(0)
-  const [activeCategory, setActiveCategory] = useState("All")
-  const [showAllInGrid, setShowAllInGrid] = useState(false)
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
 
+  const reduceMotion = useReducedMotion()
+  const stackRef = useRef<HTMLDivElement>(null)
+  const stackInView = useInView(stackRef, { margin: "240px 0px" })
   const stageRef = useRef<HTMLDivElement>(null)
   const mobileSentinelRefs = useRef<(HTMLDivElement | null)[]>([])
 
@@ -443,7 +457,7 @@ export default function Projects() {
     const stageTop = stageRef.current.getBoundingClientRect().top + window.scrollY
     const maxScroll = Math.max(1, stageRef.current.offsetHeight - window.innerHeight)
     const targetY = stageTop + (clamped / (flagshipProjects.length - 1)) * maxScroll
-    window.scrollTo({ top: targetY, behavior: "smooth" })
+    window.scrollTo({ top: targetY })
   }
 
   const scrollToMobileCard = (idx: number) => {
@@ -451,13 +465,8 @@ export default function Projects() {
     if (!sentinel) return
     const stickyTop = 76 + idx * 38
     const targetY = sentinel.getBoundingClientRect().top + window.scrollY - stickyTop + 4
-    window.scrollTo({ top: targetY, behavior: "smooth" })
+    window.scrollTo({ top: targetY })
   }
-
-  const baseArchiveList = showAllInGrid ? projects : archiveOnlyProjects
-  const filteredArchive = baseArchiveList.filter((project) =>
-    activeCategory === "All" ? true : project.category.includes(activeCategory)
-  )
 
   return (
     <section
@@ -469,7 +478,7 @@ export default function Projects() {
       {/* ============================================================ */}
       <div ref={stageRef} className="relative hidden lg:block" style={{ height: "420vh" }}>
         <div
-          className="sticky flex flex-col justify-center overflow-hidden px-6"
+          className="sticky flex flex-col justify-center overflow-clip px-6"
           style={{ top: "4.25rem", height: "calc(100vh - 4.25rem)" }}
         >
           <div className="mx-auto w-full max-w-7xl">
@@ -482,7 +491,7 @@ export default function Projects() {
                 </h2>
               </div>
               <p className="max-w-sm text-right text-xs text-[#032D60]/75 dark:text-slate-300">
-                Scroll or select a project to advance through the flagship deck.
+                Scroll or choose a project to explore.
               </p>
             </div>
 
@@ -498,6 +507,7 @@ export default function Projects() {
                       <button
                         key={project.id}
                         type="button"
+                        aria-current={isActive ? "step" : undefined}
                         onClick={() => scrollToSlide(idx)}
                         className={`relative flex items-center rounded-full text-left transition-all duration-300 ease-out ${
                           isActive
@@ -564,16 +574,17 @@ export default function Projects() {
               </aside>
 
               {/* Right 9-Col Stacked PPT Deck */}
-              <div className="relative col-span-9" style={{ height: "min(590px, 76vh)" }}>
+              <div className="relative col-span-9 h-[min(590px,76vh)]">
                 {flagshipProjects.map((project, idx) => (
                   <SlideCard
                     key={project.id}
                     project={project}
                     idx={idx}
                     total={flagshipProjects.length}
-                    smoothProgress={smoothProgress}
+                    activeIndex={activeIndex}
+                    smoothProgress={reduceMotion ? scrollYProgress : smoothProgress}
                     onSelectSlide={scrollToSlide}
-                    onOpenModal={setSelectedProject}
+                    onOpenModal={onOpen}
                   />
                 ))}
               </div>
@@ -594,7 +605,7 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="relative pb-16">
+        <div ref={stackRef} className="relative pb-16">
           {flagshipProjects.map((project, idx) => (
             <Fragment key={project.id}>
               <div
@@ -608,195 +619,17 @@ export default function Projects() {
                 project={project}
                 idx={idx}
                 total={flagshipProjects.length}
+                trackDepth={stackInView && !reduceMotion}
                 sentinelRefs={mobileSentinelRefs}
                 onScrollToCard={scrollToMobileCard}
-                onOpenModal={setSelectedProject}
+                onOpenModal={onOpen}
               />
             </Fragment>
           ))}
         </div>
       </div>
 
-      {/* ============================================================ */}
-      {/* PART B: CONCISE ARCHIVE GRID                                 */}
-      {/* ============================================================ */}
-      <div className="section-container border-t border-[#DCE7F7] pt-14 dark:border-sky-400/15">
-        <div className="mb-8 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
-          <div>
-            <p className="section-kicker">Archive</p>
-            <h3 className="text-2xl font-extrabold tracking-tight text-[#032D60] dark:text-white">
-              More Engineering Work
-            </h3>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {projectCategories.map((category) => {
-              const active = activeCategory === category
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    active
-                      ? "bg-[#0176D3] text-white shadow-sm dark:bg-sky-500 dark:text-slate-950"
-                      : "border border-[#DCE7F7] bg-white text-[#032D60] hover:border-[#0176D3]/40 hover:text-[#0176D3] dark:border-sky-400/20 dark:bg-[#0D1B36] dark:text-slate-200"
-                  }`}
-                >
-                  {category}
-                </button>
-              )
-            })}
-
-            <button
-              type="button"
-              onClick={() => setShowAllInGrid((prev) => !prev)}
-              className="rounded-full border border-[#0176D3]/30 bg-[#EAF4FF] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0176D3] transition-colors hover:bg-[#0176D3] hover:text-white dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300"
-            >
-              {showAllInGrid ? "Archive (7)" : "Show All (12)"}
-            </button>
-          </div>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredArchive.map((project, index) => (
-            <motion.article
-              key={project.id}
-              layout
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.35, delay: index * 0.03 }}
-              className="sf-card-interactive group flex flex-col justify-between overflow-hidden"
-            >
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  aria-label={`Inspect ${project.title}`}
-                  className="relative block h-44 w-full overflow-hidden border-b border-[#EAF1FB] bg-slate-100 text-left dark:border-sky-400/15 dark:bg-slate-900"
-                >
-                  <Image
-                    src={project.image || "/placeholder.svg"}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                </button>
-
-                <div className="space-y-2.5 p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#EAF4FF] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#0176D3] dark:bg-sky-400/15 dark:text-sky-300">
-                      {project.category.join(" · ")}
-                    </span>
-                    {project.badge ? (
-                      <span className={project.badgeType === "winner" ? "badge-winner" : "badge-finalist"}>
-                        {project.badgeType === "winner" ? (
-                          <Trophy className="h-3 w-3" />
-                        ) : (
-                          <Award className="h-3 w-3" />
-                        )}
-                        {project.badge}
-                      </span>
-                    ) : project.metricBadge ? (
-                      <span className="font-mono text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-                        {project.metricBadge}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <h4 className="text-base font-bold text-[#032D60] transition-colors group-hover:text-[#0176D3] dark:text-white dark:group-hover:text-sky-300">
-                    {project.title}
-                  </h4>
-
-                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1 pt-1">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <span key={tag} className="badge-tech text-[10px]">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAF1FB] px-5 py-3.5 dark:border-sky-400/15">
-                <div className="flex flex-wrap items-center gap-3">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
-                    >
-                      <Github size={13} />
-                      <span>Code</span>
-                    </a>
-                  )}
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
-                    >
-                      <ExternalLink size={13} />
-                      <span>Live</span>
-                    </a>
-                  )}
-                  {project.apkUrl && (
-                    <a
-                      href={project.apkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
-                    >
-                      <Download size={13} />
-                      <span>APK</span>
-                    </a>
-                  )}
-                  {project.previewUrl && (
-                    <a
-                      href={project.previewUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
-                    >
-                      <Youtube size={13} />
-                      <span>Video</span>
-                    </a>
-                  )}
-                  {project.devfolioUrl && (
-                    <a
-                      href={project.devfolioUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#032D60] hover:text-[#0176D3] dark:text-slate-200 dark:hover:text-sky-300"
-                    >
-                      <DevfolioIcon size={13} />
-                      <span>Devfolio</span>
-                    </a>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  className="font-mono text-[11px] font-bold text-[#0176D3] hover:underline dark:text-sky-300"
-                >
-                  Details →
-                </button>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </div>
-
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectArchive onOpen={onOpen} />
     </section>
   )
 }

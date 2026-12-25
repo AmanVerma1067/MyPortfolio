@@ -1,6 +1,10 @@
 export interface ProjectItem {
   id: string;
   image: string;
+  imageAlt?: string;
+  status?: string;
+  roadmapUrl?: string;
+  nextSteps?: string;
   category: string[];
   badge?: string;
   badgeType?: "winner" | "finalist";
@@ -20,51 +24,10 @@ export interface ProjectItem {
   cardGradient?: string;
 }
 
-export const heroRoles = [
-  "Full-Stack & Data Engineering",
-  "Scalable Backend Architect",
-  "AI-Driven Systems Builder",
-  "Competitive Programmer",
-];
-
-export const aboutStats = [
-  { value: "2094", label: "LeetCode Peak", url: "https://codolio.com/profile/aman1067" },
-  { value: "1,000+", label: "DSA Solved", url: "https://codolio.com/profile/aman1067" },
-  { value: "1st", label: "GDG BitBox 5.0", url: "https://devfolio.co/projects/sahyatri-3ca7" },
-  { value: "8.6", label: "JIIT'27 CGPA" },
-];
-
-export const aboutHighlights = [
-  {
-    key: "backend",
-    title: "Data & Backend Design",
-    description: "High-throughput pipelines, PostgreSQL, MongoDB & Node.js",
-  },
-  {
-    key: "ai",
-    title: "Practical AI Tools",
-    description: "Edge CV, Gemini prompt-chaining, PyTorch & spaCy",
-  },
-  {
-    key: "cp",
-    title: "LeetCode Knight (2094)",
-    description: "1,000+ algorithmic problems · 250-day streak",
-    url: "https://codolio.com/profile/aman1067",
-  },
-  {
-    key: "hackathon",
-    title: "BitBox 5.0 & IEEE '26",
-    description: "1st at GDG BitBox 5.0 · IEEE DELCON 2026 paper",
-  },
-];
-
 export const incomingExperience = {
   role: "Incoming SDE Intern",
   company: "Barco",
-  status: "Upcoming",
-  focus: ["Full-Stack", "Data Pipelines", "Backend Systems"],
-  summary:
-    "Joining Barco as an SDE Intern while finishing my B.Tech at JIIT Noida (Class of 2027).",
+  start: "January 2027",
 };
 
 export const experiences = [
@@ -73,17 +36,14 @@ export const experiences = [
     company: "DigiFlute Media Lab",
     type: "Remote",
     duration: "May 2026 – Jul 2026",
-    tags: ["PHP", "MongoDB Atlas", "JWT & RBAC", "Multi-Tenant", "PHPUnit", "Postman"],
-    metrics: [
-      { value: "20+", label: "REST APIs" },
-      { value: "5 Tiers", label: "Tenant RBAC" },
-      { value: "8-Dev", label: "Agile Team" },
-    ],
+    project: "Packspec",
+    summary: "A multi-tenant platform where companies manage packaging specifications and track revisions.",
     highlights: [
-      "Built 20+ modular REST APIs in PHP & MongoDB Atlas for Packspec within an 8-person Agile team.",
-      "Implemented JWT auth, 5-tier multi-tenant RBAC, invite onboarding, and plan-based quota guards.",
-      "Added auditable revision versioning and cascading soft-deletes, verified with PHPUnit and Postman.",
+      "Built 20+ REST endpoints in PHP, designed MongoDB Atlas document schemas and wrote modular middleware in an eight-person Agile team.",
+      "Enforced company-level access with JWT and five role tiers. Implemented invitation-based onboarding and subscription quotas.",
+      "Designed workflow transitions, revision history and cascading soft-deletes so teams could audit and recover changes.",
     ],
+    testing: "I tested the API with Postman collections and PHPUnit suites.",
   },
 ];
 
@@ -95,20 +55,20 @@ export const projects: ProjectItem[] = [
     featured: true,
     image: "/images/yatri.jpeg",
     category: ["AI/ML & LLM", "Mobile & IoT"],
-    badge: "1st Place · BitBox 5.0 · IEEE DELCON '26",
+    badge: "1st Place · BitBox 5.0",
     badgeType: "winner",
     title: "SahYatri - Smart Bus Assistant",
     shortTitle: "SahYatri",
-    peekTagline: "Edge-AI fleet telemetry running at 15 FPS",
-    metricBadge: "15 FPS · RPi 4",
+    peekTagline: "Bus occupancy and GPS telemetry",
+    metricBadge: "Incremental ETL",
     description:
-      "Edge-AI fleet telemetry running YOLOv5n on Raspberry Pi 4 with live PostgreSQL analytics. Won 1st at GDG BitBox 5.0 and featured in an IEEE DELCON 2026 paper.",
+      "A bus occupancy prototype that pairs Raspberry Pi camera capture with YOLO passenger detection and a dashboard for occupancy and GPS readings.",
     architectureHighlights: [
-      "On-device YOLOv5n inference at 15 FPS on Raspberry Pi 4 with adaptive thresholding.",
-      "Streams time-series passenger occupancy telemetry to PostgreSQL via Node.js APIs.",
-      "Featured in an IEEE DELCON 2026 research paper alongside Flutter and React.js dashboards.",
+      "I built the Node.js ingestion API and PostgreSQL telemetry schema for a four-person team. Monthly partitions organize readings, and a unique camera and timestamp pair filters retries.",
+      "I designed a star schema for historical reports. The incremental Python loader revisits recent data to catch late readings and updates matching rows without double counting.",
+      "The reporting layer preserves past route assignments and checks freshness, completeness and uniqueness. We prototyped on a single vehicle.",
     ],
-    tags: ["YOLOv5", "Raspberry Pi 4", "PostgreSQL", "Node.js", "Flutter"],
+    tags: ["PostgreSQL", "Python", "Node.js", "YOLOv5", "Raspberry Pi"],
     githubUrl: "https://github.com/AmanVerma1067/SahYatri",
     previewUrl: "https://www.youtube.com/watch?v=ESh_J48Pc3w&feature=youtu.be",
     devfolioUrl: "https://devfolio.co/projects/sahyatri-3ca7",
@@ -168,7 +128,7 @@ export const projects: ProjectItem[] = [
     description:
       "Real-time multiplayer chess platform with a Minimax + Stockfish (ELO 1800) AI opponent, spectator rooms, live chat, board replay, and server-side validation.",
     architectureHighlights: [
-      "Hybrid AI engine combining custom Minimax search with Stockfish (ELO 1800) in Flask.",
+      "A Flask service uses an opening book and Stockfish capped at Elo 1800. If the engine is unavailable, it falls back to depth-three Minimax with alpha-beta pruning.",
       "Low-latency Socket.IO rooms with spectator mode, live chat, and full move replay.",
       "Authoritative server-side move validation preventing desyncs.",
     ],
@@ -185,14 +145,14 @@ export const projects: ProjectItem[] = [
     category: ["Mobile & IoT"],
     title: "StudySync - TimeTable App",
     shortTitle: "StudySync",
-    peekTagline: "Offline-first Flutter app used daily at JIIT",
+    peekTagline: "Offline-first schedules for JIIT students",
     metricBadge: "v3.0.0 Live",
     description:
       "Cross-platform timetable and academic calendar shipping across Android, iOS, and Web from one Flutter codebase with instant offline-first local caching.",
     architectureHighlights: [
       "Single Flutter codebase across Android, iOS, and Web (3 tagged releases).",
       "Offline-first local cache rendering schedules immediately without network calls.",
-      "Backed by MongoDB & Express.js APIs in daily use by students at JIIT.",
+      "Backed by MongoDB & Express.js APIs used by students at JIIT.",
     ],
     tags: ["Flutter", "MongoDB", "Express.js", "Offline-First"],
     githubUrl: "https://github.com/AmanVerma1067/StudySync",
@@ -201,8 +161,30 @@ export const projects: ProjectItem[] = [
     cardGradient: "from-[#2E1A6B] via-[#4C35B8] to-[#6366F1]",
   },
   {
+    id: "spendwise",
+    image: "/images/spendwise.svg",
+    imageAlt: "Conceptual ledger flow. A card payment reduces both cash and debt without creating another expense.",
+    category: ["Full-Stack Web"],
+    title: "SpendWise",
+    status: "In development",
+    description:
+      "A collaborative personal finance platform that keeps transfers and credit card payments out of spending totals.",
+    architectureHighlights: [
+      "I built the NestJS ledger to lock user-owned accounts in a consistent order and update both balances in one PostgreSQL transaction. Idempotency keys let clients retry a request safely.",
+      "I used integer minor units for calculations and database constraints to enforce transfer rules. A purchase counts as spending once, even after the card bill is paid.",
+      "I built CSV preview and import with duplicate checks, plus private document access through time-limited S3 links.",
+      "The first two phases also cover rotating refresh sessions, cursor pagination, recurring obligations, budgets and three-bucket planning.",
+    ],
+    nextSteps:
+      "My next phase covers staged imports, reconciliation, quarantine for invalid rows and merchant normalization. Anomaly detection and read-only Gemini insights with pgvector retrieval are planned. The team is working on cloud delivery alongside the existing CI checks.",
+    tags: ["NestJS", "PostgreSQL", "Drizzle ORM", "TypeScript", "Next.js", "Zod", "Docker"],
+    githubUrl: "https://github.com/AmanVerma1067/spendwise",
+    roadmapUrl: "https://github.com/AmanVerma1067/spendwise/tree/main/docs/roadmap",
+  },
+  {
     id: "vaultdrop",
     image: "/images/vaultdrop.png",
+    imageAlt: "Cloud storage interface preview labeled CloudSphere",
     category: ["Full-Stack Web"],
     title: "VaultDrop",
     metricBadge: "Turso Edge DB",
@@ -253,7 +235,7 @@ export const projects: ProjectItem[] = [
     category: ["AI/ML & LLM", "Mobile & IoT"],
     badge: "Finalist · Innovate 3.0",
     badgeType: "finalist",
-    title: "DriveSure (Drive-Sure)",
+    title: "DriveSure",
     metricBadge: "0–100 Risk Score",
     description:
       "Pay-As-You-Drive telematics risk scoring engine evaluating live IoT sensor streams via REST API to output real-time safety scores.",
@@ -265,12 +247,12 @@ export const projects: ProjectItem[] = [
     image: "/images/ml.png",
     category: ["AI/ML & LLM"],
     title: "Student Performance ML",
-    metricBadge: "Azure + CI/CD",
+    metricBadge: "Regression",
     description:
-      "End-to-end regression pipeline predicting student scores, containerized with Docker and deployed on Azure via CI/CD.",
+      "End-to-end regression pipeline predicting student scores, with Docker packaging and a CI/CD workflow for Azure.",
     tags: ["Python", "Flask", "Docker", "Azure", "Scikit-learn"],
     githubUrl: "https://github.com/AmanVerma1067/Student_Performance-ML-Azure-Deployment",
-    liveUrl: "https://student-ml-app.onrender.com",
+    // Restore https://student-ml-app.onrender.com when the suspended service is available.
   },
   {
     id: "nutri-text",
@@ -291,36 +273,30 @@ export const achievementsList = [
     featured: true,
     iconKey: "trophy",
     title: "1st Place — GDG BitBox 5.0",
-    organizer: "Google Developer Groups",
-    date: "2025–2026",
-    badge: "1st Place 🏆",
-    accentClass: "from-amber-500 to-orange-500",
     description:
-      "Won 1st place for SahYatri, our edge-AI public fleet telemetry system built on Raspberry Pi and PostgreSQL.",
-    links: [{ label: "Devfolio", url: "https://devfolio.co/projects/sahyatri-3ca7", iconKey: "devfolio" }],
+      "Our four-person team won among 50+ teams with SahYatri. I led the backend telemetry work.",
+    links: [
+      { label: "Devfolio", url: "https://devfolio.co/projects/sahyatri-3ca7", iconKey: "devfolio" },
+      { label: "Certificate", url: "https://certificate.givemycertificate.com/c/936fa81e-5d3c-442b-bdab-7ce86bd90304", iconKey: "external" },
+    ],
   },
   {
     id: "innovate",
     featured: true,
     iconKey: "award",
     title: "Finalist — Innovate 3.0",
-    organizer: "National Hackathon",
-    date: "Jan 2026",
-    badge: "National Finalist 🎖️",
-    accentClass: "from-indigo-500 to-blue-600",
     description:
-      "Selected among top national finalists for Drive-Sure, an AI/IoT driver telematics and risk-scoring engine.",
-    links: [{ label: "GitHub", url: "https://github.com/AmanVerma1067/DriveSureModel", iconKey: "external" }],
+      "Reached the national finals in January 2026 with DriveSure, a telematics system for evaluating driving risk.",
+    links: [
+      { label: "GitHub", url: "https://github.com/AmanVerma1067/DriveSureModel", iconKey: "external" },
+      { label: "Certificate", url: "https://unstop.com/certificate-preview/d0434169-a29e-494f-82ec-b28776b7be17", iconKey: "external" },
+    ],
   },
   {
     id: "leetcode",
     featured: true,
     iconKey: "flame",
     title: "LeetCode Knight (2094 Peak)",
-    organizer: "Competitive Programming",
-    date: "Ongoing",
-    badge: "2094 Peak ⚡",
-    accentClass: "from-[#0176D3] to-[#00A1E0]",
     description:
       "1,000+ DSA problems solved across LeetCode, Codeforces, and GeeksforGeeks with a 250-day streak.",
     links: [{ label: "Codolio", url: "https://codolio.com/profile/aman1067", iconKey: "codolio" }],
@@ -329,13 +305,9 @@ export const achievementsList = [
     id: "ieee-delcon",
     featured: false,
     iconKey: "book",
-    title: "Research Paper — IEEE DELCON 2026",
-    organizer: "IEEE Delhi Section Conference",
-    date: "2026",
-    badge: "IEEE Paper 📄",
-    accentClass: "from-cyan-500 to-blue-600",
+    title: "Transit analytics research",
     description:
-      "SahYatri's edge-AI transit telemetry architecture is featured in a research paper for IEEE DELCON 2026.",
+      "First author of a paper on transit occupancy analytics submitted to IEEE DELCON 2026.",
     links: [{ label: "Repository", url: "https://github.com/AmanVerma1067/SahYatri", iconKey: "external" }],
   },
   {
@@ -343,12 +315,16 @@ export const achievementsList = [
     featured: false,
     iconKey: "graduation",
     title: "Academic Letter of Appreciation",
-    organizer: "JIIT Noida",
-    date: "2023–Present",
-    badge: "8.6 CGPA 🎓",
-    accentClass: "from-emerald-500 to-teal-500",
     description:
-      "Awarded official Letter of Appreciation for top academic standing in core engineering and CS coursework.",
+      "JIIT Noida recognized my performance in core computing courses.",
+    links: [],
+  },
+  {
+    id: "certifications",
+    featured: false,
+    iconKey: "database",
+    title: "Cloud computing and data modeling",
+    description: "Cloud Computing (AWS and Virtualization) from C-DAC Noida and Data Modeling from MongoDB.",
     links: [],
   },
   {
@@ -356,12 +332,8 @@ export const achievementsList = [
     featured: false,
     iconKey: "sparkles",
     title: "Generative AI with LangChain & Hugging Face",
-    organizer: "Udemy Certified",
-    date: "Apr 2026",
-    badge: "GenAI 📜",
-    accentClass: "from-violet-500 to-indigo-500",
     description:
-      "Hands-on certification covering RAG pipelines, vector search, LangChain, and multi-agent CrewAI orchestration.",
+      "Udemy · April 2026. Covered RAG pipelines, vector search, LangChain, and multi-agent CrewAI orchestration.",
     links: [],
   },
   {
@@ -369,12 +341,8 @@ export const achievementsList = [
     featured: false,
     iconKey: "cpu",
     title: "Data Science, ML, Deep Learning & NLP",
-    organizer: "Udemy Certified",
-    date: "Mar 2026",
-    badge: "ML & DL 📜",
-    accentClass: "from-sky-500 to-blue-600",
     description:
-      "Comprehensive certification across PyTorch, TensorFlow, Computer Vision (CNNs, ResNet), and NLP.",
+      "Udemy · March 2026. Covered PyTorch, TensorFlow, Computer Vision (CNNs, ResNet), and NLP.",
     links: [],
   },
 ] as const;
