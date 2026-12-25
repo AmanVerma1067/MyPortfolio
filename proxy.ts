@@ -5,7 +5,7 @@ const frontman = createMiddleware({
   host: 'api.frontman.sh',
 });
 
-export async function proxy(req: NextRequest): Promise<NextResponse> {
+export async function proxy(req: NextRequest): Promise<Response> {
   const response = await frontman(req);
   if (response) return response;
   return NextResponse.next();
