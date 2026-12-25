@@ -1,6 +1,10 @@
 export interface ProjectItem {
   id: string;
   image: string;
+  imageAlt?: string;
+  status?: string;
+  roadmapUrl?: string;
+  nextSteps?: string;
   category: string[];
   badge?: string;
   badgeType?: "winner" | "finalist";
@@ -199,6 +203,27 @@ export const projects: ProjectItem[] = [
     liveUrl: "https://study-sync-orpin.vercel.app/",
     apkUrl: "https://github.com/AmanVerma1067/StudySync/releases/tag/v3.0.0",
     cardGradient: "from-[#2E1A6B] via-[#4C35B8] to-[#6366F1]",
+  },
+  {
+    id: "spendwise",
+    image: "/images/spendwise.svg",
+    imageAlt: "Conceptual ledger flow. A card payment reduces both cash and debt without creating another expense.",
+    category: ["Full-Stack Web"],
+    title: "SpendWise",
+    status: "In development",
+    description:
+      "A collaborative personal finance platform that keeps transfers and credit card payments out of spending totals.",
+    architectureHighlights: [
+      "I built the NestJS ledger to lock user-owned accounts in a consistent order and update both balances in one PostgreSQL transaction. Idempotency keys let clients retry a request safely.",
+      "I used integer minor units for calculations and database constraints to enforce transfer rules. A purchase counts as spending once, even after the card bill is paid.",
+      "I built CSV preview and import with duplicate checks, plus private document access through time-limited S3 links.",
+      "The first two phases also cover rotating refresh sessions, cursor pagination, recurring obligations, budgets and three-bucket planning.",
+    ],
+    nextSteps:
+      "My next phase covers staged imports, reconciliation, quarantine for invalid rows and merchant normalization. Anomaly detection and read-only Gemini insights with pgvector retrieval are planned. The team is working on cloud delivery alongside the existing CI checks.",
+    tags: ["NestJS", "PostgreSQL", "Drizzle ORM", "TypeScript", "Next.js", "Zod", "Docker"],
+    githubUrl: "https://github.com/AmanVerma1067/spendwise",
+    roadmapUrl: "https://github.com/AmanVerma1067/spendwise/tree/main/docs/roadmap",
   },
   {
     id: "vaultdrop",

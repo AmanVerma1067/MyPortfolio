@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react"
 import Image from "next/image"
-import { ArrowLeft, ArrowRight, Award, Download, ExternalLink, Github, Trophy, Youtube } from "lucide-react"
+import { ArrowLeft, ArrowRight, Award, Download, ExternalLink, Github, Map, Trophy, Youtube } from "lucide-react"
 import { DevfolioIcon } from "./custom-icons"
 import { projects, projectCategories, type ProjectItem } from "@/data/portfolio"
 
@@ -144,7 +144,7 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
               >
                 <Image
                   src={project.image || "/placeholder.svg"}
-                  alt={project.title}
+                  alt={project.imageAlt ?? project.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -156,6 +156,9 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                   <span className="rounded-full bg-[#EAF4FF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0176D3] dark:bg-sky-400/15 dark:text-sky-300">
                     {project.category.join(" · ")}
                   </span>
+                  {project.status && (
+                    <span className="text-xs font-semibold text-teal-800 dark:text-teal-300">{project.status}</span>
+                  )}
                   {project.badge ? (
                     <span className={project.badgeType === "winner" ? "badge-winner" : "badge-finalist"}>
                       {project.badgeType === "winner" ? (
@@ -201,6 +204,17 @@ export default function ProjectArchive({ onOpen }: { onOpen: (project: ProjectIt
                   >
                     <Github size={13} />
                     <span>Code</span>
+                  </a>
+                )}
+                {project.roadmapUrl && (
+                  <a
+                    href={project.roadmapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold hover:text-primary"
+                  >
+                    <Map size={13} />
+                    Roadmap
                   </a>
                 )}
                 {project.liveUrl && (
