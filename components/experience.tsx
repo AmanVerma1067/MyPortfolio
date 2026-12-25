@@ -5,10 +5,10 @@ import { Briefcase, Calendar, ShieldCheck, Layers, GitCommitHorizontal, Database
 import { experiences, incomingExperience } from "@/data/portfolio"
 
 const architectureFlow = [
-  { icon: ShieldCheck, title: "JWT + 5-Tier RBAC", detail: "Tenant isolation & quota guards" },
-  { icon: Layers, title: "Middleware Router", detail: "20+ RESTful endpoints in PHP" },
-  { icon: GitCommitHorizontal, title: "Revision Versioning", detail: "Auditable state transitions & soft-deletes" },
-  { icon: Database, title: "MongoDB Atlas + PHPUnit", detail: "Verified with Postman & unit tests" },
+  { icon: Layers, title: "PHP routing", detail: "Route REST requests through shared middleware." },
+  { icon: ShieldCheck, title: "Access checks", detail: "Verify identity, company scope, role and plan limits." },
+  { icon: GitCommitHorizontal, title: "Revision rules", detail: "Track state changes and preserve previous versions." },
+  { icon: Database, title: "MongoDB Atlas", detail: "Store packaging specifications and revisions." },
 ]
 
 export default function Experience() {
@@ -93,34 +93,27 @@ export default function Experience() {
                   </p>
                 </div>
 
-                {/* Right: Compact Architecture Flow */}
-                <div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#032D60] via-[#063E80] to-[#0176D3] p-5 text-white shadow-inner">
-                  <div className="mb-3">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-200">
-                      Packspec Architecture
-                    </p>
-                    <h4 className="mt-0.5 text-base font-bold text-white">Multi-Tenant Request Pipeline</h4>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    {architectureFlow.map((step, idx) => (
-                      <div
+                <div className="flex flex-col justify-center rounded-2xl bg-gradient-to-br from-[#082751] to-[#084c85] p-5 text-white sm:p-7">
+                  <p className="font-mono text-xs uppercase tracking-widest text-sky-200">
+                    {exp.project} architecture
+                  </p>
+                  <h4 className="mt-1 text-xl font-bold">Inside a specification update</h4>
+                  <ol className="mt-5">
+                    {architectureFlow.map((step) => (
+                      <li
                         key={step.title}
-                        className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 backdrop-blur-sm"
+                        className="relative flex gap-3 pb-5 after:absolute after:bottom-0 after:left-[17px] after:top-9 after:w-px after:bg-sky-300/40 last:pb-0 last:after:hidden"
                       >
-                        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-white/15 text-cyan-200">
-                          <step.icon size={14} />
+                        <div className="grid size-9 shrink-0 place-items-center rounded-xl border border-sky-200/20 bg-white/10 text-cyan-100">
+                          <step.icon size={18} />
                         </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[10px] font-bold text-sky-200">0{idx + 1}</span>
-                            <h5 className="text-xs font-bold text-white">{step.title}</h5>
-                          </div>
-                          <p className="truncate text-[11px] text-sky-100/85">{step.detail}</p>
+                        <div>
+                          <h5 className="text-sm font-bold">{step.title}</h5>
+                          <p className="mt-1 text-[13px] leading-relaxed text-sky-100">{step.detail}</p>
                         </div>
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ol>
                 </div>
               </div>
             </motion.article>
