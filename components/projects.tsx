@@ -106,7 +106,7 @@ function SlideCard({ project, idx, total, activeIndex, smoothProgress, onSelectS
         onClick={() => onSelectSlide(idx)}
         tabIndex={idx <= activeIndex ? 0 : -1}
         aria-label={`Show ${project.shortTitle || project.title}`}
-        className="relative z-20 flex h-10 w-full shrink-0 cursor-pointer items-center justify-between gap-4 px-6 text-left transition-opacity hover:opacity-90"
+        className="relative z-20 flex h-10 focus-visible:outline-offset-[-4px] w-full shrink-0 cursor-pointer items-center justify-between gap-4 px-6 text-left transition-opacity hover:opacity-90"
       >
         <p className="truncate text-xs font-medium text-sky-100/95">{project.peekTagline}</p>
         <div className="flex shrink-0 items-center gap-2">
@@ -134,7 +134,7 @@ function SlideCard({ project, idx, total, activeIndex, smoothProgress, onSelectS
         }}
         className="slide-body relative z-0 grid flex-1 grid-cols-1 items-center gap-6 px-6 pb-6 pt-2 lg:grid-cols-2 lg:gap-8 lg:px-9 lg:pb-7"
       >
-        <div className="flex flex-col justify-center space-y-3.5">
+        <div className="slide-copy flex flex-col justify-center space-y-3.5">
           <div>
             {project.badge ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-[11px] font-bold text-amber-200 ring-1 ring-amber-300/35">
@@ -154,7 +154,7 @@ function SlideCard({ project, idx, total, activeIndex, smoothProgress, onSelectS
 
           <p className="line-clamp-3 text-sm leading-relaxed text-sky-50/90">{project.description}</p>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="slide-tags flex flex-wrap gap-1.5">
             {project.tags.slice(0, 5).map((tag) => (
               <span
                 key={tag}
@@ -165,7 +165,7 @@ function SlideCard({ project, idx, total, activeIndex, smoothProgress, onSelectS
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="slide-actions flex flex-wrap items-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => onOpenModal(project)}
@@ -304,7 +304,7 @@ function MobileStackedCard({
       <button
         type="button"
         onClick={() => onScrollToCard(idx)}
-        className="relative z-20 flex h-10 w-full cursor-pointer items-center justify-between gap-3 px-5 text-left"
+        className="relative z-20 flex h-10 focus-visible:outline-offset-[-4px] w-full cursor-pointer items-center justify-between gap-3 px-5 text-left"
       >
         <span className="truncate text-[11px] font-medium text-sky-100/95">
           {project.peekTagline || project.category.join(" · ")}
@@ -491,7 +491,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
                 </h2>
               </div>
               <p className="max-w-sm text-right text-xs text-[#032D60]/75 dark:text-slate-300">
-                Scroll or select a project to advance through the flagship deck.
+                Scroll or choose a project to explore.
               </p>
             </div>
 
@@ -574,7 +574,7 @@ export default function Projects({ onOpen }: { onOpen: (project: ProjectItem) =>
               </aside>
 
               {/* Right 9-Col Stacked PPT Deck */}
-              <div className="relative col-span-9" style={{ height: "min(590px, 76vh)" }}>
+              <div className="relative col-span-9 h-[min(590px,76vh)]">
                 {flagshipProjects.map((project, idx) => (
                   <SlideCard
                     key={project.id}
