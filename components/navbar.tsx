@@ -18,21 +18,15 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
-  const [mounted, setMounted] = useState(false)
-  const { resolvedTheme, setTheme } = useTheme()
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   // Keep <meta name="color-scheme"> aligned with active theme
   useEffect(() => {
-    if (!mounted || !resolvedTheme) return
+    if (!resolvedTheme) return
     const meta = document.querySelector('meta[name="color-scheme"]')
     if (meta) {
       meta.setAttribute("content", resolvedTheme)
     }
-  }, [mounted, resolvedTheme])
+  }, [resolvedTheme])
 
   // Lightweight scroll elevation + IntersectionObserver section tracking
   useEffect(() => {
@@ -135,10 +129,11 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={mounted ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode` : "Toggle color theme"}
+            aria-label="Toggle color theme"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE7F7] bg-white text-[#032D60] shadow-sm transition-all hover:border-[#0176D3] hover:text-[#0176D3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0176D3] dark:border-sky-400/20 dark:bg-[#0D1B36] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
           >
-            {mounted ? resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} /> : <Moon size={18} />}
+            <Sun className="hidden dark:block" size={18} />
+            <Moon className="dark:hidden" size={18} />
           </button>
 
           <a
@@ -168,10 +163,11 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={mounted ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode` : "Toggle color theme"}
+            aria-label="Toggle color theme"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE7F7] bg-white text-[#032D60] dark:border-sky-400/20 dark:bg-[#0D1B36] dark:text-slate-100"
           >
-            {mounted ? resolvedTheme === "dark" ? <Sun size={17} /> : <Moon size={17} /> : <Moon size={17} />}
+            <Sun className="hidden dark:block" size={17} />
+            <Moon className="dark:hidden" size={17} />
           </button>
 
           <button
