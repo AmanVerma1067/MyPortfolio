@@ -28,7 +28,7 @@ export default function Home() {
         <About onOpen={setSelectedProject} />
         <Experience />
         <Projects onOpen={setSelectedProject} />
-        <Capabilities />
+        <Capabilities onOpen={setSelectedProject} />
         <Achievements />
         <Contact />
       </main>
