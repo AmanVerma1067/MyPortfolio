@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
+import { currentRole } from "@/data/portfolio"
 import { Toaster } from "react-hot-toast"
 import "./globals.css"
 
@@ -31,10 +32,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Aman Verma | Software Developer · Backend & Data Engineering",
   description:
-    "Aman Verma, incoming SDE intern at Barco and final-year B.Tech student at JIIT Noida. Explore backend APIs, PostgreSQL ledger design and transit analytics.",
+    `Aman Verma, ${currentRole}. Explore my work in backend engineering, database design and data pipelines.`,
   keywords: [
     "Aman Verma",
-    "Barco SDE Intern",
+    currentRole,
     "Data Engineering",
     "Full Stack Developer",
     "Backend Engineer",
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Aman Verma | Software Developer · Backend & Data Engineering",
     description:
-      "Backend development at DigiFlute, transaction integrity in SpendWise and transit analytics in SahYatri. Incoming SDE intern at Barco.",
+      `Aman Verma, ${currentRole}. Explore multi-tenant APIs at DigiFlute, transaction integrity in SpendWise and transit analytics in SahYatri.`,
     url: "https://aman1067.xyz",
     siteName: "Aman Verma Portfolio",
     type: "website",

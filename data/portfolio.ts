@@ -24,11 +24,7 @@ export interface ProjectItem {
   cardGradient?: string;
 }
 
-export const incomingExperience = {
-  role: "Incoming SDE Intern",
-  company: "Barco",
-  start: "January 2027",
-};
+export const currentRole = "SDE Intern at Barco";
 
 export const experiences = [
   {
@@ -272,9 +268,9 @@ export const achievementsList = [
     id: "bitbox",
     featured: true,
     iconKey: "trophy",
-    title: "1st Place — GDG BitBox 5.0",
-    description:
-      "Our four-person team won among 50+ teams with SahYatri. I led the backend telemetry work.",
+    title: "GDG BitBox 5.0",
+    result: "1st place",
+    description: ["Our four-person team won among ", 50, "+ teams. I led the backend work on SahYatri’s bus telemetry."],
     links: [
       { label: "Devfolio", url: "https://devfolio.co/projects/sahyatri-3ca7", iconKey: "devfolio" },
       { label: "Certificate", url: "https://certificate.givemycertificate.com/c/936fa81e-5d3c-442b-bdab-7ce86bd90304", iconKey: "external" },
@@ -284,9 +280,9 @@ export const achievementsList = [
     id: "innovate",
     featured: true,
     iconKey: "award",
-    title: "Finalist — Innovate 3.0",
-    description:
-      "Reached the national finals in January 2026 with DriveSure, a telematics system for evaluating driving risk.",
+    title: "Innovate 3.0",
+    result: "Finalist",
+    description: ["I reached the national finals in January 2026 with DriveSure, which uses vehicle telemetry to assess driving risk."],
     links: [
       { label: "GitHub", url: "https://github.com/AmanVerma1067/DriveSureModel", iconKey: "external" },
       { label: "Certificate", url: "https://unstop.com/certificate-preview/d0434169-a29e-494f-82ec-b28776b7be17", iconKey: "external" },
@@ -296,9 +292,9 @@ export const achievementsList = [
     id: "leetcode",
     featured: true,
     iconKey: "flame",
-    title: "LeetCode Knight (2094 Peak)",
-    description:
-      "1,000+ DSA problems solved across LeetCode, Codeforces, and GeeksforGeeks with a 250-day streak.",
+    title: "LeetCode Knight",
+    result: 2094,
+    description: ["I solved ", 1000, "+ DSA problems across LeetCode, Codeforces and GeeksforGeeks with a ", 250, "-day streak."],
     links: [{ label: "Codolio", url: "https://codolio.com/profile/aman1067", iconKey: "codolio" }],
   },
   {
@@ -306,8 +302,10 @@ export const achievementsList = [
     featured: false,
     iconKey: "book",
     title: "Transit analytics research",
+    source: "IEEE DELCON 2026",
+    subject: "First-author submission",
     description:
-      "First author of a paper on transit occupancy analytics submitted to IEEE DELCON 2026.",
+      "My paper on transit occupancy analytics was submitted to IEEE DELCON 2026.",
     links: [{ label: "Repository", url: "https://github.com/AmanVerma1067/SahYatri", iconKey: "external" }],
   },
   {
@@ -315,6 +313,8 @@ export const achievementsList = [
     featured: false,
     iconKey: "graduation",
     title: "Academic Letter of Appreciation",
+    source: "JIIT Noida",
+    subject: "Core computing courses",
     description:
       "JIIT Noida recognized my performance in core computing courses.",
     links: [],
@@ -324,7 +324,9 @@ export const achievementsList = [
     featured: false,
     iconKey: "database",
     title: "Cloud computing and data modeling",
-    description: "Cloud Computing (AWS and Virtualization) from C-DAC Noida and Data Modeling from MongoDB.",
+    source: "C-DAC Noida · MongoDB",
+    subject: "Cloud infrastructure & data models",
+    description: "I studied AWS and virtualization with C-DAC Noida and learned to design document data models with MongoDB.",
     links: [],
   },
   {
@@ -332,8 +334,10 @@ export const achievementsList = [
     featured: false,
     iconKey: "sparkles",
     title: "Generative AI with LangChain & Hugging Face",
+    source: "Udemy · April 2026",
+    subject: "Retrieval & AI agents",
     description:
-      "Udemy · April 2026. Covered RAG pipelines, vector search, LangChain, and multi-agent CrewAI orchestration.",
+      "The course covered retrieval-augmented generation, vector search, LangChain and coordinating multiple agents with CrewAI.",
     links: [],
   },
   {
@@ -341,8 +345,10 @@ export const achievementsList = [
     featured: false,
     iconKey: "cpu",
     title: "Data Science, ML, Deep Learning & NLP",
+    source: "Udemy · March 2026",
+    subject: "Computer vision & language processing",
     description:
-      "Udemy · March 2026. Covered PyTorch, TensorFlow, Computer Vision (CNNs, ResNet), and NLP.",
+      "I studied PyTorch and TensorFlow, convolutional networks including ResNet, and natural language processing.",
     links: [],
   },
 ] as const;
