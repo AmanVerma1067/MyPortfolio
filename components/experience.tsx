@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Briefcase, Calendar, ShieldCheck, Layers, GitCommitHorizontal, Database, CheckCircle2 } from "lucide-react"
-import { experiences, incomingExperience } from "@/data/portfolio"
+import { currentRole, experiences } from "@/data/portfolio"
 
 const architectureFlow = [
   { icon: Layers, title: "PHP routing", detail: "Route REST requests through shared middleware." },
@@ -27,7 +27,6 @@ export default function Experience() {
         </motion.div>
 
         <div className="space-y-6">
-          {/* Incoming Role Banner — Barco */}
           <motion.article
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -37,10 +36,10 @@ export default function Experience() {
           >
             <h3 className="flex items-center gap-3 text-base font-bold sm:text-lg">
               <span className="size-2 shrink-0 rounded-full bg-teal-500" />
-              {incomingExperience.role} at {incomingExperience.company}
+              {currentRole}
             </h3>
             <p className="pl-5 text-sm font-medium text-muted-foreground sm:pl-0">
-              Expected start · {incomingExperience.start}
+              Current role
             </p>
           </motion.article>
 

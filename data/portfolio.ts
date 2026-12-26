@@ -24,11 +24,7 @@ export interface ProjectItem {
   cardGradient?: string;
 }
 
-export const incomingExperience = {
-  role: "Incoming SDE Intern",
-  company: "Barco",
-  start: "January 2027",
-};
+export const currentRole = "SDE Intern at Barco";
 
 export const experiences = [
   {

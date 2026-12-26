@@ -1,6 +1,7 @@
 "use client"
 
 import { navItems } from "@/data/navigation"
+import { currentRole } from "@/data/portfolio"
 import { Github, Linkedin, Youtube, Twitter, FileText } from "lucide-react"
 import { CodolioIcon, DevfolioIcon } from "./custom-icons"
 
@@ -27,7 +28,7 @@ export default function Footer() {
               <div>
                 <h3 className="text-lg font-extrabold text-[#032D60] dark:text-white">Aman Verma</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Incoming SDE Intern at Barco · JIIT Noida ’27
+                  {currentRole} · JIIT Noida ’27
                 </p>
               </div>
             </div>

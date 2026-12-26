@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } fro
 import { Github, Youtube, Linkedin, FileText, Download, Mail } from "lucide-react"
 import Image from "next/image"
 import { DevfolioIcon, CodolioIcon } from "./custom-icons"
-import { incomingExperience } from "@/data/portfolio"
+import { currentRole } from "@/data/portfolio"
 
 const socialLinks = [
   { href: "https://github.com/AmanVerma1067", icon: Github, label: "GitHub" },
@@ -58,7 +58,7 @@ export default function Hero() {
             <div className="space-y-3 lg:space-y-5">
               <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#0176D3]/20 bg-white/85 px-3 py-2 text-xs lg:text-sm font-medium text-[#032D60] shadow-sm backdrop-blur dark:border-sky-400/20 dark:bg-[#0D1B36]/80 dark:text-slate-200 md:mx-0">
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.9)]" />
-                {incomingExperience.role} at {incomingExperience.company}
+                {currentRole}
               </div>
 
               <h1 className="text-[clamp(2.5rem,12vw,3.75rem)] font-extrabold leading-[1.12] tracking-tight text-[#032D60] dark:text-white md:text-[3.25rem] lg:text-[4rem] xl:text-7xl">
@@ -69,11 +69,7 @@ export default function Hero() {
               </h1>
 
               <p className="text-balance text-lg font-bold leading-snug text-brand-navy dark:text-slate-100 lg:text-2xl">
-                Software developer focused on backend systems and data engineering
-              </p>
-              <p className="mx-auto max-w-xl text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 md:mx-0 lg:text-lg">
-                I built multi-tenant APIs at DigiFlute and now work on SpendWise’s financial ledger.
-                I’m a final-year B.Tech student at JIIT Noida, graduating in 2027.
+                I build backend systems and data pipelines that keep transactions accurate and reports reliable.
               </p>
             </div>
 
